@@ -4,23 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Object to the Parkes incinerator</title>
-<meta name="description" content="An investment consortium wants to burn 700,000 tonnes of Sydney’s rubbish a year in NSW grain country. Parkes Shire Council voted unanimously against it. Lodge an objection in ten minutes.">
+<meta name="description" content="An investment consortium wants to burn 700,000 tonnes of Sydney’s rubbish a year in NSW grain country. Lodge an objection in ten minutes. Closes 17 December 2026.">
+<meta property="og:title" content="Your bin, burned around the clock beside the farms that feed you.">
+<meta property="og:description" content="Parkes Shire Council voted unanimously against it. Lodge an objection in ten minutes. Closes 17 December 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://parkesvotedno.org/">
-<meta property="og:title" content="Object to the Parkes incinerator">
-<meta property="og:description" content="An investment consortium wants to burn 700,000 tonnes of Sydney’s rubbish a year in NSW grain country. Parkes Shire Council voted unanimously against it. Lodge an objection in ten minutes.">
-<meta name="theme-color" content="#16140F">
-<link rel="canonical" href="https://parkesvotedno.org/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout: one focused column. A dark full-width banner with an amber headline, then numbered step cards on warm paper. */
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* Layout: one focused column. A dark full-width banner with an amber headline, then numbered step cards on warm paper. */
   --amber: #FABD39;
   --amber-ink: #16140F;
   --amber-tint: #FCF1D2;
@@ -222,7 +218,8 @@ textarea#letter {
   text-decoration: none; cursor: pointer;
   width: 100%; text-align: center;
 }
-.btn.alt { background: var(--amber); color: var(--amber-ink); } .btn.line { background: transparent; color: var(--heading); box-shadow: inset 0 0 0 2px var(--heading); }
+.btn.alt { background: var(--amber); color: var(--amber-ink); }
+.btn.line { background: transparent; color: var(--heading); box-shadow: inset 0 0 0 2px var(--heading); }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: no-preference) {
@@ -246,6 +243,9 @@ details ul { list-style: none; margin: 1rem 0 0; padding: 0; }
 details li { border-top: 1px solid var(--line); padding: 0.9rem 0; font-size: 0.975rem; }
 details li:last-child { padding-bottom: 0.25rem; }
 details li strong { display: block; color: var(--heading); font-size: 1.0625rem; margin-bottom: 0.15rem; }
+details ol { margin: 0.75rem 0 0; padding-left: 1.6rem; }
+details ol li::marker { font-family: var(--display); font-weight: 800; color: var(--heading); }
+details h3.src { font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 1.2rem; line-height: 1.2; color: var(--heading); margin: 1.5rem 0 0; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 a:hover { text-decoration-thickness: 2px; }
 footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; }
@@ -269,20 +269,16 @@ footer p { margin: 0; }
 
   <ol class="steps">
     <li>
-      <h3>Add your details</h3>
-      <label for="name">Your name</label>
-      <input type="text" id="name" autocomplete="name" placeholder="First and last name">
-      <label for="suburb">Your suburb and state</label>
-      <input type="text" id="suburb" autocomplete="address-level2" placeholder="Marrickville, NSW">
-      <label for="own">One sentence in your own words <span class="opt">(optional)</span></label>
-      <textarea id="own" placeholder="Why this matters to you"></textarea>
-      <p class="muted">The Department groups identical letters together. A sentence of your own makes yours count as a separate objection.</p>
+      <h3>Answer one question</h3>
       <fieldset class="don">
         <legend>Have you made a political donation of $1,000 or more in the last two years?</legend>
         <label class="radio"><input type="radio" name="don" id="don-no" value="no"> No</label>
         <label class="radio"><input type="radio" name="don" id="don-yes" value="yes"> Yes</label>
         <p class="muted">The Department requires every submission to declare this. Your answer goes into the letter. If you answer yes, the portal will also ask you for the details when you lodge.</p>
       </fieldset>
+      <label for="own">Add a sentence in your own words <span class="opt">(optional)</span></label>
+      <textarea id="own" placeholder="Why this matters to you"></textarea>
+      <p class="muted">It goes into the letter’s opening paragraph.</p>
     </li>
 
     <li>
@@ -303,28 +299,43 @@ footer p { margin: 0; }
       <h3>Paste and submit</h3>
       <p>Choose “Object”. Paste the letter into the comments box. Answer the portal’s political donations question the same way you answered it here. Tick the declaration and submit.</p>
       <div class="note">
-        <p>Submissions are published on the portal. You can ask for your name to be withheld. If you do, delete your name and suburb from the bottom of the letter before you submit.</p>
+        <p>Submissions are published on the portal in full. You can ask for your name to be withheld. If you do, keep anything that identifies you out of your own sentence.</p>
       </div>
     </li>
   </ol>
 
   <h2>What you are signing</h2>
-  <p>Every claim in the letter comes from the company’s own documents on the portal, or from the sources below. Read these before you lodge.</p>
+  <p>The letter cites the company’s own documents on the portal and the sources below. Read them before you lodge.</p>
 
   <details open>
-    <summary>The seven points and where they come from</summary>
-    <ul>
-      <li><strong>Breakdowns were not modelled.</strong> The government’s <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120260317T013354.740+GMT" target="_blank" rel="noopener">checklist for the project (the SEARs)</a> required it. The <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">air quality report (Appendix Q)</a>, page xvi and section 9, says it was not done.</li>
-      <li><strong>The project has been split up.</strong> The <a href="https://www.planningportal.nsw.gov.au/major-projects/projects/chullora-waste-transfer-terminal" target="_blank" rel="noopener">Chullora transfer station</a> is a separate application, SSD-133259740, that has not been exhibited. The Parkes rail terminal is under another approval. The <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">main EIS report</a>, section 18.5.6, names Kemps Creek and Lucas Heights as possible landfills for the filter residue.</li>
-      <li><strong>The technology is not proven to NSW standards.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air quality report (Appendix Q)</a>, executive summary. The reference plant at Ardley in England burns 378,000 tonnes a year.</li>
-      <li><strong>The need depends on recycling not improving.</strong> The <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.000+GMT" target="_blank" rel="noopener">waste flow analysis (Appendix L)</a>, executive summary and sections 2 and 3.</li>
-      <li><strong>Food and farmland.</strong> The <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.589+GMT" target="_blank" rel="noopener">farm study (Appendix S)</a>. The <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090937.455+GMT" target="_blank" rel="noopener">health study (Appendix R)</a>, page 23. The <a href="https://grains.graincorp.com.au/wp-content/uploads/2024/09/2024-25-Grower-Warehouse-Agreement.pdf" target="_blank" rel="noopener">GrainCorp Grower Warehousing Agreement</a>, clause 9 and Part C.</li>
-      <li><strong>Costs fall on Parkes.</strong> Water figure from the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">main EIS report</a>, section 3.4.14. The <a href="https://www.parkes.nsw.gov.au/Community/Community-consultation/Proposed-Energy-From-Waste-Facility" target="_blank" rel="noopener">council vote</a> was on 17 February 2026.</li>
-      <li><strong>Fairness.</strong> The four permitted precincts are listed in the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">main EIS report</a>, section 2.6.1.</li>
-    </ul>
+    <summary>The letter’s points and where they come from</summary>
+    <h3 class="src">Requirements of the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120260317T013354.740+GMT" target="_blank" rel="noopener">SEARs</a> the letter says are not met</h3>
+    <ol>
+      <li><strong>Worst-case and breakdown modelling.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, page xvi and section 9. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 24.5.1.</li>
+      <li><strong>Proof the technology is fit for purpose.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090649.478+GMT" target="_blank" rel="noopener">Technical Process Description (Appendix G)</a>, pages 75 to 78. <a href="https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/" target="_blank" rel="noopener">Oxford Mail report on Ardley</a>. <a href="https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/" target="_blank" rel="noopener">Greenpeace Unearthed investigation of UK incinerators</a>.</li>
+      <li><strong>All air emissions, including transport.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 18.5.6. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>. <a href="https://www.destinationnsw.com.au/insights/regional-statistics/Regions/blue-mountains" target="_blank" rel="noopener">Destination NSW Blue Mountains visitor figures</a>.</li>
+      <li><strong>Agricultural risk.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.589+GMT" target="_blank" rel="noopener">Agricultural Risk Assessment (Appendix S)</a>, pages 41 to 44 and 62.</li>
+    </ol>
+    <h3 class="src">Further reasons</h3>
+    <ol>
+      <li><strong>Parkes Shire Council voted unanimously against it.</strong> <a href="https://www.parkes.nsw.gov.au/Council/News-Media-and-Feedback/Community-News/Council-Unanimously-Opposes-EfW-Proposal" target="_blank" rel="noopener">Council news item, 18 February 2026</a>. <a href="https://parkes.infocouncil.biz" target="_blank" rel="noopener">Council meeting minutes</a>.</li>
+      <li><strong>The cost falls on Parkes.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 3.4.14, page 115.</li>
+      <li><strong>Farmland, waterways, food and farmers are not protected.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090937.455+GMT" target="_blank" rel="noopener">Human Health Risk Assessment (Appendix R)</a>, page 23. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.589+GMT" target="_blank" rel="noopener">Agricultural Risk Assessment (Appendix S)</a>. <a href="https://grains.graincorp.com.au/wp-content/uploads/2024/09/2024-25-Grower-Warehouse-Agreement.pdf" target="_blank" rel="noopener">GrainCorp Grower Warehousing Agreement</a>, clause 9 and Part C.</li>
+      <li><strong>Landfill impacts are exaggerated.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=PDA-108973956%2120260313T041601.700+GMT" target="_blank" rel="noopener">Scoping Report</a>, section 2.6.1, page 22. <a href="https://www.epa.nsw.gov.au/Publications/waste/solid-waste-landfill-guidelines-160259" target="_blank" rel="noopener">NSW EPA Environmental Guidelines: Solid waste landfills (2016)</a>.</li>
+      <li><strong>Greenhouse gas emissions.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=PDA-108973956%2120260313T041601.700+GMT" target="_blank" rel="noopener">Scoping Report</a>, page 11. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.312+GMT" target="_blank" rel="noopener">Greenhouse Gas Assessment (Appendix T)</a>, page 39 and sections 3.3 and 4.3. <a href="https://hunterjo.nsw.gov.au/wp-content/uploads/2025/05/Hunter-JO-06-Landfill-Gas.pdf" target="_blank" rel="noopener">Hunter Joint Organisation factsheet on landfill gas capture</a>.</li>
+      <li><strong>Stack pollution is understated.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, pages 54 and 57.</li>
+      <li><strong>Ash dust has been dismissed.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, page 11.</li>
+      <li><strong>The pollution controls are themselves pollutants.</strong> Flue gas treatment is described in the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090649.478+GMT" target="_blank" rel="noopener">Technical Process Description (Appendix G)</a>.</li>
+      <li><strong>The need depends on recycling not improving.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.000+GMT" target="_blank" rel="noopener">Waste Flow and Market Analysis (Appendix L)</a>, pages 19 and 26. <a href="https://doi.org/10.1080/14486563.2024.2367960" target="_blank" rel="noopener">Shittu and others (2024)</a>. <a href="https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148" target="_blank" rel="noopener">The Conversation on soft plastic recycling</a>.</li>
+      <li><strong>The project has been split up.</strong> <a href="https://www.planningportal.nsw.gov.au/major-projects/projects/chullora-waste-transfer-terminal" target="_blank" rel="noopener">Chullora waste transfer application, SSD-133259740</a>.</li>
+    </ol>
   </details>
 
-<h2>Find out more</h2> <p>The Parkes Clean Future Alliance is a community group of local professionals, farmers and business owners. Its website has news, fact checks, answers to common questions and other ways to take action.</p> <p><a class="btn line" href="https://parkescleanfuture.org/" target="_blank" rel="noopener">Visit parkescleanfuture.org</a></p> </main>
+  <h2>Find out more</h2>
+  <p>The Parkes Clean Future Alliance is a community group of local professionals, farmers and business owners. Its website has news, fact checks, answers to common questions and other ways to take action.</p>
+  <p><a class="btn line" href="https://parkescleanfuture.org/" target="_blank" rel="noopener">Visit parkescleanfuture.org</a></p>
+
+</main>
 
 <footer class="wrap">
   <p class="muted">The decision will be made by the NSW Independent Planning Commission.</p>
@@ -332,8 +343,6 @@ footer p { margin: 0; }
 
 <script>
 (function () {
-  var nameEl = document.getElementById('name');
-  var suburbEl = document.getElementById('suburb');
   var ownEl = document.getElementById('own');
   var letterEl = document.getElementById('letter');
   var copyBtn = document.getElementById('copy');
@@ -342,11 +351,41 @@ footer p { margin: 0; }
   var donNo = document.getElementById('don-no');
   var donYes = document.getElementById('don-yes');
 
+  // The letter, paragraph by paragraph, exactly as written.
+  var LETTER = [
+    "Objection to the Parkes Energy Recovery Facility (SSD-109430741)",
+    "I object to the Parkes Energy Recovery Facility (application number SSD-109430741) and ask the Independent Planning Commission (IPC) to refuse its development.",
+    "I am writing as a member of the public. This plant would burn ~732,000 t of rubbish a year, with ~700,000 t of it railed in from Sydney, comprised of approximately 75% Municipal Solid Waste (MSW) and 25% Commercial and Industrial (C&I). The plant needs to be refused, as a) the Environmental Impact Statement (EIS) leaves out work that the Planning Secretary’s Environmental Assessment Requirements (SEARs) asked for, b) the projected emissions are based on erroneous modelling, and c) the town of Parkes does not want the incinerator. Together, this means that the Commission cannot be satisfied that the project is safe or in the public interest, and the project should not go ahead.",
+    "The SEARs not resolved are as follows (SSD Issued SEARs):",
+    "1. SEARs requirement: Modelling of ‘worst case’ (including a trip or emergency shutdown), regulatory and reference facility emission scenarios",
+    "The Air Quality Impact Assessment (AQIA) says emergency operating situations “have not been modelled as a separate operating scenario in the AQIA”, as the events would be “infrequent, short-duration and controlled through plant design, automatic interlocks, waste feed prevention, abatement system availability and Operational Management Plans” (Appendix Q, p. xvi and Section 9). Instead of modelling these situations, the AQIA instead focuses on the “relevant emissions scenarios required to assess potential air quality impacts under regulated operating conditions”. Although examples of emergency scenarios are given, no modelling has been performed, and hence the SEARs requirement is not met.",
+    "Furthermore, models throughout of human health risks, agricultural risks, and air quality impacts use a “regulatory worst-case scenario”, which is a “deliberately conservative scenario that assumes that in-stack pollutant concentrations continuously reach the maximum limits permitted under the NSW EPA model emission standards” (Parkes ERF EIS, section 24.5.1, p. 569). As the model assumes the values will never exceed the NSW EPA standards, the toxin concentrations obtained are well within the accepted limits. This is a self-fulfilling prophecy, and thus all the impact assessments dictated are specious, based on circular reasoning, and ultimately false. The other model used relies on data from the UK-based reference facility (see below).",
+    "2. SEARs requirement: Details of the proposed technology and a demonstration that it is technically fit for-purpose, including details of commissioning and proof of performance",
+    "Section 6 of the Technical Process Description specifies that the reference facility of the UK-based Ardley ERF provides a “reasonable basis for comparing both the operational and environmental emissions performance against that expected to be achieved by the Parkes ERF” (Appendix G, p. 75). The document reviews Ardley ERF emissions data from 2023-2024, and found that emissions exceeding regulations were “infrequent and generally associated with isolated operational events rather than persistent underperformance of the combustion or flue gas treatment systems” (p. 77). Later, the report stated that these exceedances “do not indicate a recurring systemic failure”, and that the “main contributors were discrete events: variable waste composition, isolated non-standard waste streams, start-up instability and temporary lime failure” (pp. 78). Although the report states that the reference facility has demonstrated “excellent compliance”, exceedances due to variable waste composition and non-standard waste streams are not acceptable. Municipal solid waste (MSW) by nature is variable, and if the facility produces air pollutants over legal limits when burning, then the facility is not appropriate, and therefore not fit-for-purpose.",
+    "Furthermore, the report fails to discuss residential complaints within the Oxfordshire area. Complaints have been made of escaped incinerator bottom ash, water discharge, light pollution, and traffic (https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/), and similar facilities have produced malodourous emissions and clouds of fog. An investigation of UK waste incinerators found issues of noise, litter, increased traffic, smells, and air pollution (https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/), with smells getting worse in summer. Parkes NSW is known for getting extremely hot in the summer months, regularly seeing temperatures over 30 °C with peaks of 45 °C. As the proposal did not consider civilian experience in its “proof of performance”, the requirement is not met.",
+    "3. SEARs requirement: Air quality and odour – a description of all potential air emissions and odours and their sources, including construction, operational and transport sources and dust generation",
+    "The EIS names Sydney landfills at Kemps Creek and Lucas Heights as possible destinations for the plant’s hazardous filter residue (main EIS, section 18.5.6). The preferred route to Kemps Creek and Lucas Heights passes through the Blue Mountains, which is a tourist destination and World Heritage site, and saw 2.6 million visitors and $1.2 billion in revenue in the 2025-6 financial year. Transporting waste ~370 km through these high tourism areas would produce large amounts of diesel emissions, which has not been considered in the main EIS, or in the Air Quality Impact Assessment (Appendix Q). Thus, the requirement has not been met. Additionally, the proposed route uses the highways A32 and B59 passing through the centres of Katoomba, Leura, Lithgow, and Megalong Valley. These roads are not major motorways and are the only routes through the mountains, and so transporting the hazardous waste would clog these already busy roads.",
+    "4. SEARs requirement: Agricultural risk – an evaluation of contamination risks, including cumulative risks, to agricultural land and enterprises, including soils, crops, pasture, water resources, livestock health and agricultural productivity and yield",
+    "The Agricultural Risk Assessment states that no baseline data is available on Goobang Creek, which is the closest waterway to the proposed site location (Appendix S, p. 41). To determine a potential worst-case concentrations, assumptions including “the closest water body comprises a section of the creek that is not flowing” and “chemicals may deposit and mix within this water body over a full year, after which time it is assumed that rainfall will result in the flushing of the water body (assumed to occur all in a day)” were made. The report states that concentrations predicted in Goobang Creek are “well below available guidelines” (p. 43), that impacts to agricultural water quality are “considered to be negligible” and there is “unlikely” to be a “measurable change” (p. 44) and conclude by saying “there are no risk issues of concern from emissions to air from the ERF in relation to the protection of aquatic environments” (p. 62). However, as no samples from the creek were actually taken, measuring a change is impossible, and the conclusions the report has made are baseless and harmful. Since the risks to agriculture (and by association human health) were not actually evaluated, the site cannot be approved.",
+    "The following are additional reasons why this project cannot go ahead:",
+    "1. The Parkes Shire Council voted unanimously to oppose the project. “For the removal of any doubt, this means that Parkes Council, in totality, is against the EFW project, we are opposed to it, we will not be supporting it,” says Mayor Neil Westcott (https://www.parkes.nsw.gov.au/Council/News-Media-and-Feedback/Community-News/Council-Unanimously-Opposes-EfW-Proposal). The minutes of this meeting can be found on https://parkes.infocouncil.biz.",
+    "2. The cost will fall on the people of Parkes. In the worst case, the plant would draw 160,000 kL/year of drinking water from the town’s supply (Parkes ERF EIS Main Document, section 3.4.14, p. 115). This is an area prone to drought, and the current El Niño forecast will cause drier seasons for Australia. The plant would be taking away millions of litres of potable water the residents and farmers.",
+    "3. Farmland, waterways, food, and farmers are not protected. The Human Health Risk Assessment (Appendix R, p. 23) states that it is “not meaningful to measure chemicals in the environment” before or after the plant starts incinerating garbage. Without baseline testing and independent monitoring, it is impossible to determine whether food, soil, and waterways near the plant has been contaminated. The EIS report also states that “impacts to agricultural soil quality are expected to be negligible”, which is based on the circular reasoning covered earlier in this letter.",
+    "Regarding farmers, the Planning SEARs includes an assessment of “impacts across the full agricultural supply chain”, but the Agricultural Risk Assessment (Appendix S) does not mention GrainCorp or grain receival. Grain delivered to GrainCorp is accepted based on the grower’s declaration, with no testing for contaminants required at delivery (GrainCorp Grower Warehousing Agreement, clause 9 and Part C). To accurately say their grain is contaminant-free, each farmer would need to test their own product, putting huge costs into their laps. If farmers can’t afford these costs and so negate the testing, they would be liable for the harmful grain, despite the Parkes ERF being at fault.",
+    "4. The scoping report and appendices greatly exaggerate the environmental impact of landfills and heavily rely on this sophistry as a reason to open the facility. One of the alternatives to the incinerator mentioned in the Parkes ERF Scoping Report is “Do nothing” (section 2.6.1, p. 22), which states that new landfills would be opened to accommodate additional waste. The document says this will cause a) leachate risks, b) lower order waste management, and c) greenhouse gas emissions through the “anaerobic breakdown of putrescible waste”, which is a “contributing factor to climate change”. Although leachate can pose a serious environmental threat, the NSW Environmental Protection Authority (EPA) has rigorous guidelines to prevent the environmental contamination, and requires monitoring of wastewater, surface water, and groundwater (Environmental Guidelines: Solid waste landfills, Second edition 2016). Organics contributing to toxic leachate are typically separated from other waste materials, including at the Parkes Waste Facility, and by the proposed incinerator opening date of 2032, all LGAs in Sydney will be legally required to use Food Organics and Garden Organics (FOGO) bins, thus removing them from the discussion of leachate.",
+    "5. Regarding greenhouse gas emissions, the Scoping Report states that red bin wastes and waste from commercial and industrial sources would be burned at the facility (p. 11). As plastic material is included in these sources, the carbon embedded in the plastic would be released into the atmosphere when burning, whereas in landfills the carbon is sequestered in the ground. The Greenhouse Gas Assessment (Appendix T) states that the incinerator would avoid 613,000-420,000 t of CO₂ from methane being emitted annually from landfills, assuming a 42-60% gas capture (p. 39). However, this percentage is from 2022-3 data and doesn’t recognise that landfills across Australia are reaching up to 85% methane capture (Hunter Joint Org., Efficiency of Landfill Gas collection systems in Australia). Furthermore, as methane is emitted in landfills by the decay of biodegradable carbon (e.g. organics and paper waste) and FOGO bins will be required before the plant’s proposed functioning date, the data presented in Appendix T not an accurate assessment (sections 3.3 and 4.3).",
+    "6. The flue gas pollution is buried and greatly understated. Under the “regulatory worst case” described in the AQIA (Appendix Q, p. 54), emissions of solid particles would be 2.3 g/s over a 1-hour averaging period, or 0.49 g/s over a 24-hour averaging period. At 0.49 g/s, this equates to 29.4 g/min, or 1,764 g/hr of solid particles being emitted from the stacks. The annual emissions of the stacks are presented separately (Table 7.6, p. 57), which total 30,748 kg of solid particles being emitted in one year.",
+    "Figure 7.1 also contributes to the understatement of the stack pollutants (Appendix Q, p. 54). The pollutants comprise 0.03% of the emitted air stream, which is “very small” according to the text. However, when discussing highly toxic pollutants such as heavy metals, per- and polyfluoroalkyl substances (PFAs), hydrochloric acid (HCl), and hydrogen fluoric acid (HF), small concentrations are harmful and will bioaccumulate on land and in the human body. HF in particular is extremely dangerous, as the gas can cause blindness, bronchitis, pulmonary oedema, and bone damage. Releasing any concentration of highly dangerous compounds into the atmosphere must be avoided, and as alternatives are available to the ERF, the emissions from incinerator stacks must be avoided.",
+    "7. The impact of dust from the incinerator bottom ash (IBA) and incinerator bottom ash aggregate (IBAA) has been dismissed. According to the Air Quality Impact Assessment (AQIA), dust from the IBA and IBAA stockpiles are “not expected to be carried significant distances” (Appendix Q, p. 11). No modelling or reference sites have been provided to support this statement, and as the proposed site is located ~6.5 km from the centre of Parkes, any distance is significant. To this, civilians near Ardley ERF have made reports of escaped IBA, however this is not mentioned in any of the supplied documents. The AQIA states that one control method of dust emissions is that discharges will be “intermittent”, however this is defined as “typically 10-12 hours per day”, which is a significant percentage of daily operating hours. Despite this, the AQIA concluded that based on the processing methods of the IBA, “an increase of [1% (PM₁₀) and 0.1% (PM₂.₅)] of the total facility emissions is unlikely to result in any measurable difference in ground level concentrations”. This requires further investigation.",
+    "8. The flue gas pollution controls are themselves pollutants. For example, one measure is injecting activated carbon to adsorb volatile organic compounds, dioxins, furans, and heavy metals, hence directly putting carbon into the air. Another measure is adding lime and water to remove acidic gases such as SO₂, HCl, and HF. Sulfur dioxide (SO₂) is not an acidic gas; in fact, it forms sulfurous acid when it reacts with water (SO₂ + H₂O ⇌ HSO₃⁻ + H⁺). The proposal would therefore be forming acidic clouds instead of reducing the acidic gases.",
+    "9. The need for the plant depends on recycling not improving. The ERF Waste Flow and Market Analysis (Appendix L) states that NSW is “significantly short of its 80% aggregate recycling target” (p. 26) and assumes MSW generation will not change beyond 2032. This is a harmful assumption as it assumes failure from the beginning, therefore minimising government responsibility. From the ERF market analysis, soft plastics are the largest contributor to MSW after food waste and other organics (Appendix L, p. 19) and are difficult to recycle due to their physical composition and a lack of end markets (Shittu et al. 2024, DOI 10.1080/14486563.2024.2367960). The Australian Council of Recycling has argued that national rules need to be implemented to keep recyclers in business, therefore providing a final location for the recycled products. Instead of burning the soft plastics and emitting their embedded CO₂, the Australian government should instead focus on minimising plastic production, enforcing environmentally friendly design, and implementing stricter waste-reduction targets to companies producing the plastic products (https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148).",
+    "10. The project has been split up. The Sydney waste transfer station at Chullora (SSD-133259740) has not been exhibited, and the rail terminal at Parkes would be built using a separate approval. The report therefore is not the entire scope of the project, and any emission calculations, air quality assessments, and pollution measures are not true representations."
+  ];
+  var OWN_AFTER = 'I am writing as a member of the public.';
+
   function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
 
   function build() {
-    var name = clean(nameEl.value) || '[YOUR NAME]';
-    var suburb = clean(suburbEl.value);
     var own = clean(ownEl.value);
     if (own && !/[.!?]$/.test(own)) { own += '.'; }
 
@@ -357,27 +396,13 @@ footer p { margin: 0; }
       donation = 'Political donations: I have made a reportable political donation (of $1,000 or more) in the last two years. I have disclosed the details in the political donations section of this submission.';
     }
 
-    var intro = '';
-    if (suburb) { intro += 'I live in ' + suburb + '. '; }
-    intro += 'I am writing as a member of the public. ';
-    if (own) { intro += own + ' '; }
-    intro += 'This plant would burn about 732,000 tonnes of rubbish a year, around 700,000 tonnes of it railed in from Sydney. The Environmental Impact Statement (EIS) leaves out work that the Planning Secretary’s requirements (SEARs) asked for, so the Commission cannot be satisfied that the project is safe or in the public interest.';
-
-    var parts = [
-      'Objection to the Parkes Energy Recovery Facility (SSD-109430741)',
-      'I object to the Parkes Energy Recovery Facility (application number SSD-109430741) and ask the Independent Planning Commission to refuse it.',
-      intro,
-      '1. Breakdowns were not modelled. The SEARs require “modelling of ‘worst case’ (including a trip or emergency shutdown)”. The air quality report says emergency operating situations “have not been modelled as a separate operating scenario” (Appendix Q, page xvi and section 9).',
-      '2. The project has been split up. The Sydney waste transfer station at Chullora (SSD-133259740) has not been exhibited, and the rail terminal at Parkes would be built by others under a separate approval. The plant cannot operate without both. The SEARs require assessment of “any related development that is required for the proposal”. The EIS also names Sydney landfills at Kemps Creek and Lucas Heights as possible destinations for the plant’s hazardous filter residue (main EIS, section 18.5.6). No decision should be made until every part has been assessed and exhibited together.',
-      '3. The technology is not proven to NSW standards. The air quality report says “no currently operational plant operates to these standards” (Appendix Q, executive summary). Its reference plant in England burns about half the tonnage.',
-      '4. The need for the plant depends on recycling not improving. The applicant’s waste study (Appendix L) says NSW is “significantly short of its 80% aggregate recycling target”, assumes no further change in waste per person after 2032, and describes a committed supply of 150,000 tonnes a year from one company, about a fifth of what the plant needs. A plant that must be fed 732,000 tonnes a year for decades works against the State’s own waste reduction goals.',
-      '5. Food and farmland are not protected. The plant would sit in grain country. The SEARs require assessment of “impacts across the full agricultural supply chain”, but the farm study (Appendix S) does not mention GrainCorp or grain receival. Grain delivered to GrainCorp is accepted on the grower’s declaration, with no testing for contaminants at delivery (GrainCorp Grower Warehousing Agreement, clause 9 and Part C). The health study says it is “not meaningful to measure chemicals in the environment” before or after the plant starts (Appendix R, page 23). Without baseline testing and independent monitoring, nobody could tell whether food grown near the plant had been affected.',
-      '6. The costs fall on Parkes. In the worst case the plant would draw about 160 million litres a year from the town’s drinking water supply (main EIS, section 3.4.14). Parkes Shire Council voted unanimously to oppose the project. The applicant is a single-purpose trustee company. Council asked who would pay for clean-up and closure if the operator fails. A bond covering those costs must be secured before any decision.',
-      '7. It is not fair. NSW rules allow plants like this only in four nominated regional precincts (main EIS, section 2.6.1). Sydney’s rubbish should not become a regional community’s risk while the evidence above is missing.',
-      'I ask the Commission to refuse the application. If it is not refused, the missing work should be done and placed on public exhibition again before any decision, and the Commission should hold a public meeting in Parkes.',
-      donation,
-      name + (suburb ? '\n' + suburb : '')
-    ];
+    var parts = LETTER.map(function (p) {
+      if (own && p.indexOf(OWN_AFTER) === 0) {
+        return OWN_AFTER + ' ' + own + p.slice(OWN_AFTER.length);
+      }
+      return p;
+    });
+    parts.push(donation);
     letterEl.value = parts.join('\n\n');
   }
 
@@ -426,7 +451,7 @@ footer p { margin: 0; }
     }
   });
 
-  [nameEl, suburbEl, ownEl].forEach(function (el) { el.addEventListener('input', build); });
+  ownEl.addEventListener('input', build);
   [donNo, donYes].forEach(function (el) { el.addEventListener('change', function () { build(); say(''); }); });
 
   // Deadline: end of 17 December 2026, Sydney time (UTC+11 in December).
