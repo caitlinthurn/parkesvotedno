@@ -35,6 +35,7 @@
   --btn-text: #FFFFFF;
   --link: #0A6587;
   --focus: #0B57D0;
+  --bad: #B3261E;
   --shadow: 0 1px 2px rgba(22, 20, 15, 0.05), 0 8px 24px -12px rgba(22, 20, 15, 0.12);
   --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --body: "Public Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -56,6 +57,7 @@
     --btn-text: #16140F;
     --link: #62C6EC;
     --focus: #9CC2FF;
+    --bad: #F2B8B5;
     --shadow: none;
   }
 }
@@ -75,6 +77,7 @@
   --btn-text: #16140F;
   --link: #62C6EC;
   --focus: #9CC2FF;
+  --bad: #F2B8B5;
   --shadow: none;
 }
 *, *::before, *::after { box-sizing: inherit; }
@@ -250,6 +253,171 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 a:hover { text-decoration-thickness: 2px; }
 footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; }
 footer p { margin: 0; }
+[hidden] { display: none !important; }
+fieldset.who { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.who legend { font-weight: 600; font-size: 0.95rem; color: var(--heading); padding: 0; margin-bottom: 0.5rem; }
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.toggle label { position: relative; margin: 0; display: flex; }
+.toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.toggle span {
+  flex: 1 1 auto;
+  display: flex; align-items: center; justify-content: center; min-height: 3.25rem; text-align: center;
+  font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 1.05rem; line-height: 1.15;
+  letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 0.75rem; border-radius: 0.6rem;
+  border: 2px solid var(--line-strong); background: var(--field); color: var(--heading);
+}
+.toggle input:checked + span { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+.toggle input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.farm { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.farm > p.muted { margin: 0; }
+.hint { display: block; font-weight: 400; font-size: 0.875rem; line-height: 1.45; color: var(--muted); margin-top: 0.1rem; }
+.unit { display: flex; align-items: center; gap: 0.5rem; }
+.unit input { flex: 1 1 auto; min-width: 0; }
+.unit .suffix { font-weight: 600; color: var(--heading); padding-right: 0.25rem; }
+select {
+  width: 100%;
+  font: inherit; color: var(--text); background-color: var(--field);
+  border: 1.5px solid var(--line-strong); border-radius: 0.55rem;
+  padding: 0.75rem 0.85rem;
+}
+.unit select { width: auto; flex: 0 0 auto; }
+select:focus { border-color: var(--heading); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.pin { margin: 1.4rem 0 0; }
+.pin-title { font-weight: 600; font-size: 0.95rem; color: var(--heading); margin: 0; }
+.pin .hint { margin-top: 0.1rem; }
+.pin .btn { margin-top: 0.75rem; padding: 0.85rem 1rem; }
+#locate-box .hint { margin-top: 0.45rem; }
+.map { position: relative; z-index: 0; height: 18rem; margin-top: 0.75rem; border: 1.5px solid var(--line-strong); border-radius: 0.55rem; overflow: hidden; background: var(--field); }
+.map-fallback { position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1rem 1.25rem; text-align: center; background: var(--field); color: var(--text); font-size: 0.95rem; }
+.map-fallback p { margin: 0; }
+.pin-msg { margin: 0.65rem 0 0; font-weight: 600; color: var(--heading); }
+.pin-msg:empty { display: none; }
+.leaflet-container { font-family: var(--body); }
+.leaflet-tooltip { font-family: var(--body); font-weight: 700; font-size: 0.8rem; }
+.leaflet-control-layers label { display: block; margin: 0; font-weight: 600; font-size: 0.85rem; color: #16140F; }
+/* Leaflet 1.9.4 (BSD-2-Clause), image rules removed */
+.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; }
+.leaflet-tile::selection { background: transparent; }
+.leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; }
+.leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; }
+.leaflet-marker-icon, .leaflet-marker-shadow { display: block; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; }
+.leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; }
+.leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; }
+.leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; }
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; }
+.leaflet-container { -webkit-tap-highlight-color: transparent; }
+.leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); }
+.leaflet-tile { filter: inherit; visibility: hidden; }
+.leaflet-tile-loaded { visibility: inherit; }
+.leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; }
+.leaflet-overlay-pane svg { -moz-user-select: none; }
+.leaflet-pane { z-index: 400; }
+.leaflet-tile-pane { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane { z-index: 500; }
+.leaflet-marker-pane { z-index: 600; }
+.leaflet-tooltip-pane { z-index: 650; }
+.leaflet-popup-pane { z-index: 700; }
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg { z-index: 200; }
+.leaflet-vml-shape { width: 1px; height: 1px; }
+.leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+.leaflet-top { top: 0; }
+.leaflet-right { right: 0; }
+.leaflet-bottom { bottom: 0; }
+.leaflet-left { left: 0; }
+.leaflet-control { float: left; clear: both; }
+.leaflet-right .leaflet-control { float: right; }
+.leaflet-top .leaflet-control { margin-top: 10px; }
+.leaflet-bottom .leaflet-control { margin-bottom: 10px; }
+.leaflet-left .leaflet-control { margin-left: 10px; }
+.leaflet-right .leaflet-control { margin-right: 10px; }
+.leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; }
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; }
+.leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; }
+svg.leaflet-zoom-animated { will-change: transform; }
+.leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); }
+.leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-interactive { cursor: pointer; }
+.leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; }
+.leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; }
+.leaflet-popup-pane, .leaflet-control { cursor: auto; }
+.leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; }
+.leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; }
+.leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; }
+.leaflet-container { background: #ddd; outline-offset: 1px; }
+.leaflet-container a { color: #0078A8; }
+.leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); }
+.leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; }
+.leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; }
+.leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; }
+.leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; }
+.leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; }
+.leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+.leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; }
+.leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; }
+.leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; }
+.leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; }
+.leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; }
+.leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; }
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; }
+.leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; }
+.leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; }
+.leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; }
+.leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; }
+.leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; }
+.leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; }
+.leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; }
+.leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; }
+.leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; }
+.leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; }
+.leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; }
+.leaflet-control-attribution a { text-decoration: none; }
+.leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; }
+.leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; }
+.leaflet-left .leaflet-control-scale { margin-left: 5px; }
+.leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; }
+.leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; }
+.leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; }
+.leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; }
+.leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; }
+.leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; }
+.leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; }
+.leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; }
+.leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; }
+.leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; }
+.leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; }
+.leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); }
+.leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; }
+.leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; }
+.leaflet-popup-scrolled { overflow: auto; }
+.leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; }
+.leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); }
+.leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; }
+.leaflet-div-icon { background: #fff; border: 1px solid #666; }
+.leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+.leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; }
+.leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; }
+.leaflet-tooltip-bottom { margin-top: 6px; }
+.leaflet-tooltip-top { margin-top: -6px; }
+.leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; }
+.leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; }
+.leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; }
+.leaflet-tooltip-left { margin-left: -6px; }
+.leaflet-tooltip-right { margin-left: 6px; }
+.leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; }
+.leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; }
+.leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; }
+.leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style>
 </head>
 <body>
@@ -269,7 +437,78 @@ footer p { margin: 0; }
 
   <ol class="steps">
     <li>
-      <h3>Answer one question</h3>
+      <h3>Answer a few questions</h3>
+      <fieldset class="who">
+        <legend>Who is writing?</legend>
+        <div class="toggle">
+          <label><input type="radio" name="who" id="who-farmer" value="farmer"><span>I’m a farmer</span></label>
+          <label><input type="radio" name="who" id="who-resident" value="resident" checked><span>I’m a member of the public</span></label>
+        </div>
+      </fieldset>
+
+      <div class="farm" id="farm" hidden>
+        <p class="muted">Your answers fill in the farmer’s letter in step 2. They stay on your device.</p>
+
+        <label for="f-name">Your full name</label>
+        <input type="text" id="f-name" autocomplete="name">
+
+        <label for="f-location">Where your farm is <span class="hint">The locality, for example Tichborne</span></label>
+        <input type="text" id="f-location" autocomplete="off">
+
+        <label for="f-year">The year your family started farming it <span class="hint">For example 1876</span></label>
+        <input type="text" id="f-year" autocomplete="off">
+
+        <div class="pin">
+          <p class="pin-title">Where your farm is on the map</p>
+          <p class="hint">Tap your house on the map. The page works out how far your farm is from the incinerator stack, and in which direction.</p>
+          <div id="locate-box">
+            <button class="btn line" id="locate" type="button">Use my location</button>
+            <p class="hint">At the farm now? This puts the pin where you are standing. Your location is not sent anywhere.</p>
+          </div>
+          <div class="map" id="farm-map"></div>
+          <p class="pin-msg" id="locate-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <label for="f-distance">How far your farm is from the incinerator stack <span class="hint">Worked out from your pin. Change it only if it is wrong.</span></label>
+        <div class="unit"><input type="text" id="f-distance" inputmode="decimal" autocomplete="off"><span class="suffix">km</span></div>
+
+        <label for="f-direction">Which way your farm is from the stack <span class="hint">Worked out from your pin. If you choose it yourself: when the stack is north of your farm, your farm is south of the stack.</span></label>
+        <select id="f-direction">
+          <option value="">Choose a direction</option>
+          <option>north</option>
+          <option>north-north-east</option>
+          <option>north-east</option>
+          <option>east-north-east</option>
+          <option>east</option>
+          <option>east-south-east</option>
+          <option>south-east</option>
+          <option>south-south-east</option>
+          <option>south</option>
+          <option>south-south-west</option>
+          <option>south-west</option>
+          <option>west-south-west</option>
+          <option>west</option>
+          <option>west-north-west</option>
+          <option>north-west</option>
+          <option>north-north-west</option>
+        </select>
+
+        <label for="f-activities">What you are farming now <span class="hint">Finishes “We are currently …”, for example growing canola and wheat</span></label>
+        <input type="text" id="f-activities" autocomplete="off">
+
+        <label for="f-size">Size of the farm</label>
+        <div class="unit"><input type="text" id="f-size" inputmode="decimal" autocomplete="off"><select id="f-size-unit" aria-label="Unit for the size of the farm"><option value="acres">acres</option><option value="hectares">hectares</option></select></div>
+
+        <label for="f-produce">Your main produce <span class="hint">Finishes “The … is usually delivered at harvest”, for example canola</span></label>
+        <input type="text" id="f-produce" autocomplete="off">
+
+        <label for="f-receiver">Who takes it at harvest <span class="hint">For example GrainCorp</span></label>
+        <input type="text" id="f-receiver" autocomplete="off">
+
+        <label for="f-water">Where your house water comes from <span class="hint">Finishes “Our house runs on …”, for example rainwater tanks</span></label>
+        <input type="text" id="f-water" autocomplete="off">
+      </div>
+
       <fieldset class="don">
         <legend>Have you made a political donation of $1,000 or more in the last two years?</legend>
         <label class="radio"><input type="radio" name="don" id="don-no" value="no"> No</label>
@@ -278,7 +517,7 @@ footer p { margin: 0; }
       </fieldset>
       <label for="own">Add a sentence in your own words <span class="opt">(optional)</span></label>
       <textarea id="own" placeholder="Why this matters to you"></textarea>
-      <p class="muted">It goes into the letter’s opening paragraph.</p>
+      <p class="muted" id="own-help">It goes into the letter’s opening paragraph.</p>
     </li>
 
     <li>
@@ -298,8 +537,11 @@ footer p { margin: 0; }
     <li>
       <h3>Paste and submit</h3>
       <p>Choose “Object”. Paste the letter into the comments box. Answer the portal’s political donations question the same way you answered it here. Tick the declaration and submit.</p>
-      <div class="note">
+      <div class="note" data-for="resident">
         <p>Submissions are published on the portal in full. You can ask for your name to be withheld. If you do, keep anything that identifies you out of your own sentence.</p>
+      </div>
+      <div class="note" data-for="farmer" hidden>
+        <p>Submissions are published on the portal in full. Your letter names you and says where your farm is, so those details will be public even if you ask the portal to withhold your name.</p>
       </div>
     </li>
   </ol>
@@ -307,7 +549,7 @@ footer p { margin: 0; }
   <h2>What you are signing</h2>
   <p>The letter cites the company’s own documents on the portal and the sources below. Read them before you lodge.</p>
 
-  <details open>
+  <details open data-for="resident">
     <summary>The letter’s points and where they come from</summary>
     <h3 class="src">Requirements of the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120260317T013354.740+GMT" target="_blank" rel="noopener">SEARs</a> the letter says are not met</h3>
     <ol>
@@ -330,6 +572,20 @@ footer p { margin: 0; }
       <li><strong>The project has been split up.</strong> <a href="https://www.planningportal.nsw.gov.au/major-projects/projects/chullora-waste-transfer-terminal" target="_blank" rel="noopener">Chullora waste transfer application, SSD-133259740</a>.</li>
     </ol>
   </details>
+  <details open data-for="farmer" hidden>
+    <summary>The letter’s points and where they come from</summary>
+    <p class="muted" style="margin:0.75rem 0 0">Points 1, 2, 5 and 6 are requirements of the <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120260317T013354.740+GMT" target="_blank" rel="noopener">SEARs</a> that the letter says are not met.</p>
+    <ol>
+      <li><strong>Breakdowns and emergency shutdowns were never modelled.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, page xvi and section 9. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 24.5.1.</li>
+      <li><strong>No baseline data for Goobang Creek or nearby farms.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.589+GMT" target="_blank" rel="noopener">Agricultural Risk Assessment (Appendix S)</a>, pages 41 to 44 and 62.</li>
+      <li><strong>No results reported for your farm.</strong> The detailed model grid is 8 km by 8 km: <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, section 6.3.</li>
+      <li><strong>Farmland, food and grain receival are not protected.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090937.455+GMT" target="_blank" rel="noopener">Human Health Risk Assessment (Appendix R)</a>, page 23. <a href="https://grains.graincorp.com.au/wp-content/uploads/2024/09/2024-25-Grower-Warehouse-Agreement.pdf" target="_blank" rel="noopener">GrainCorp Grower Warehousing Agreement</a>, clause 9 and Part C.</li>
+      <li><strong>Proof the technology is fit for purpose.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090649.478+GMT" target="_blank" rel="noopener">Technical Process Description (Appendix G)</a>, pages 75 to 78. <a href="https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/" target="_blank" rel="noopener">Oxford Mail report on Ardley</a>. <a href="https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/" target="_blank" rel="noopener">Greenpeace Unearthed investigation of UK incinerators</a>.</li>
+      <li><strong>Air emissions and odour from transport, and the split project.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 18.5.6. <a href="https://www.destinationnsw.com.au/insights/regional-statistics/Regions/blue-mountains" target="_blank" rel="noopener">Destination NSW Blue Mountains visitor figures</a>. <a href="https://www.planningportal.nsw.gov.au/major-projects/projects/chullora-waste-transfer-terminal" target="_blank" rel="noopener">Chullora waste transfer application, SSD-133259740</a>.</li>
+      <li><strong>Stack pollution, ash dust and monitoring.</strong> <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261026T004822.738+GMT" target="_blank" rel="noopener">Air Quality Impact Assessment (Appendix Q)</a>, pages 11, 54 and 57. Western NSW Local Health District advice to the Department on the SEARs, 3 February 2026.</li>
+      <li><strong>Council, water, landfill, greenhouse gas and recycling.</strong> <a href="https://www.parkes.nsw.gov.au/Council/News-Media-and-Feedback/Community-News/Council-Unanimously-Opposes-EfW-Proposal" target="_blank" rel="noopener">Council news item, 18 February 2026</a>. <a href="https://parkes.infocouncil.biz" target="_blank" rel="noopener">Council meeting minutes</a>. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261102T054321.202+GMT" target="_blank" rel="noopener">Main EIS document</a>, section 3.4.14, page 115. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=PDA-108973956%2120260313T041601.700+GMT" target="_blank" rel="noopener">Scoping Report</a>, section 2.6.1 and page 11. <a href="https://www.epa.nsw.gov.au/Publications/waste/solid-waste-landfill-guidelines-160259" target="_blank" rel="noopener">NSW EPA Environmental Guidelines: Solid waste landfills (2016)</a>. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.312+GMT" target="_blank" rel="noopener">Greenhouse Gas Assessment (Appendix T)</a>, page 39 and sections 3.3 and 4.3. <a href="https://hunterjo.nsw.gov.au/wp-content/uploads/2025/05/Hunter-JO-06-Landfill-Gas.pdf" target="_blank" rel="noopener">Hunter Joint Organisation factsheet on landfill gas capture</a>. <a href="https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-109430741%2120261022T090936.000+GMT" target="_blank" rel="noopener">Waste Flow and Market Analysis (Appendix L)</a>, pages 19 and 26. <a href="https://doi.org/10.1080/14486563.2024.2367960" target="_blank" rel="noopener">Shittu and others (2024)</a>. <a href="https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148" target="_blank" rel="noopener">The Conversation on soft plastic recycling</a>.</li>
+    </ol>
+  </details>
 
   <h2>Find out more</h2>
   <p>The Parkes Clean Future Alliance is a community group of local professionals, farmers and business owners. Its website has news, fact checks, answers to common questions and other ways to take action.</p>
@@ -344,69 +600,202 @@ footer p { margin: 0; }
 <script>
 (function () {
   var ownEl = document.getElementById('own');
+  var ownHelp = document.getElementById('own-help');
   var letterEl = document.getElementById('letter');
   var copyBtn = document.getElementById('copy');
   var statusEl = document.getElementById('status');
   var deadlineEl = document.getElementById('deadline');
   var donNo = document.getElementById('don-no');
   var donYes = document.getElementById('don-yes');
+  var whoFarmer = document.getElementById('who-farmer');
+  var whoResident = document.getElementById('who-resident');
+  var farmBox = document.getElementById('farm');
+  var sizeUnit = document.getElementById('f-size-unit');
 
-  // The letter, paragraph by paragraph, exactly as written.
+  // The resident’s letter, paragraph by paragraph, as written, with the corrections Cait approved.
   var LETTER = [
     "Objection to the Parkes Energy Recovery Facility (SSD-109430741)",
     "I object to the Parkes Energy Recovery Facility (application number SSD-109430741) and ask the Independent Planning Commission (IPC) to refuse its development.",
-    "I am writing as a member of the public. This plant would burn ~732,000 t of rubbish a year, with ~700,000 t of it railed in from Sydney, comprised of approximately 75% Municipal Solid Waste (MSW) and 25% Commercial and Industrial (C&I). The plant needs to be refused, as a) the Environmental Impact Statement (EIS) leaves out work that the Planning Secretary’s Environmental Assessment Requirements (SEARs) asked for, b) the projected emissions are based on erroneous modelling, and c) the town of Parkes does not want the incinerator. Together, this means that the Commission cannot be satisfied that the project is safe or in the public interest, and the project should not go ahead.",
+    "This plant would burn ~732,000 t of rubbish a year, with ~700,000 t of it railed in from Sydney, comprised of approximately 75% Municipal Solid Waste (MSW) and 25% Commercial and Industrial (C&I). The plant must be refused, as a) the Environmental Impact Statement (EIS) leaves out work that the Planning Secretary’s Environmental Assessment Requirements (SEARs) asked for, b) the projected emissions are based on erroneous modelling, and c) the town of Parkes does not want the incinerator. Together, this means that the Commission cannot be satisfied that the project is safe or in the public interest, and the project should not go ahead.",
     "The SEARs not resolved are as follows (SSD Issued SEARs):",
     "1. SEARs requirement: Modelling of ‘worst case’ (including a trip or emergency shutdown), regulatory and reference facility emission scenarios",
-    "The Air Quality Impact Assessment (AQIA) says emergency operating situations “have not been modelled as a separate operating scenario in the AQIA”, as the events would be “infrequent, short-duration and controlled through plant design, automatic interlocks, waste feed prevention, abatement system availability and Operational Management Plans” (Appendix Q, p. xvi and Section 9). Instead of modelling these situations, the AQIA instead focuses on the “relevant emissions scenarios required to assess potential air quality impacts under regulated operating conditions”. Although examples of emergency scenarios are given, no modelling has been performed, and hence the SEARs requirement is not met.",
-    "Furthermore, models throughout of human health risks, agricultural risks, and air quality impacts use a “regulatory worst-case scenario”, which is a “deliberately conservative scenario that assumes that in-stack pollutant concentrations continuously reach the maximum limits permitted under the NSW EPA model emission standards” (Parkes ERF EIS, section 24.5.1, p. 569). As the model assumes the values will never exceed the NSW EPA standards, the toxin concentrations obtained are well within the accepted limits. This is a self-fulfilling prophecy, and thus all the impact assessments dictated are specious, based on circular reasoning, and ultimately false. The other model used relies on data from the UK-based reference facility (see below).",
-    "2. SEARs requirement: Details of the proposed technology and a demonstration that it is technically fit for-purpose, including details of commissioning and proof of performance",
-    "Section 6 of the Technical Process Description specifies that the reference facility of the UK-based Ardley ERF provides a “reasonable basis for comparing both the operational and environmental emissions performance against that expected to be achieved by the Parkes ERF” (Appendix G, p. 75). The document reviews Ardley ERF emissions data from 2023-2024, and found that emissions exceeding regulations were “infrequent and generally associated with isolated operational events rather than persistent underperformance of the combustion or flue gas treatment systems” (p. 77). Later, the report stated that these exceedances “do not indicate a recurring systemic failure”, and that the “main contributors were discrete events: variable waste composition, isolated non-standard waste streams, start-up instability and temporary lime failure” (pp. 78). Although the report states that the reference facility has demonstrated “excellent compliance”, exceedances due to variable waste composition and non-standard waste streams are not acceptable. Municipal solid waste (MSW) by nature is variable, and if the facility produces air pollutants over legal limits when burning, then the facility is not appropriate, and therefore not fit-for-purpose.",
-    "Furthermore, the report fails to discuss residential complaints within the Oxfordshire area. Complaints have been made of escaped incinerator bottom ash, water discharge, light pollution, and traffic (https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/), and similar facilities have produced malodourous emissions and clouds of fog. An investigation of UK waste incinerators found issues of noise, litter, increased traffic, smells, and air pollution (https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/), with smells getting worse in summer. Parkes NSW is known for getting extremely hot in the summer months, regularly seeing temperatures over 30 °C with peaks of 45 °C. As the proposal did not consider civilian experience in its “proof of performance”, the requirement is not met.",
+    "The Air Quality Impact Assessment (AQIA) says emergency operating situations “have not been modelled as a separate operating scenario in the AQIA”, as the events would be “infrequent, short-duration and controlled through plant design, automatic interlocks, waste feed prevention, abatement system availability and Operational Management Plans” (Appendix Q, p. xvi and Section 9). Although examples of emergency scenarios are given, no modelling has been performed. Instead, the AQIA focuses on the “relevant emissions scenarios required to assess potential air quality impacts under regulated operating conditions”. Hence the SEARs requirement is not met.",
+    "Furthermore, models throughout of human health risks, agricultural risks, and air quality impacts use a “regulatory worst-case scenario”, which is a “deliberately conservative scenario that assumes that in-stack pollutant concentrations continuously reach the maximum limits permitted under the NSW EPA model emission standards” (Parkes ERF EIS, section 24.5.1, p. 569). As the model assumes the values will never exceed the NSW EPA standards, the toxin concentrations obtained are thus well within the accepted limits. This is a self-fulfilling prophecy, and therefore all the impact assessments dictated are specious, based on circular reasoning, and ultimately false.",
+    "2. SEARs requirement: Details of the proposed technology and a demonstration that it is technically fit-for-purpose, including details of commissioning and proof of performance",
+    "The model used for this fit-for-purpose assessment relies on data from the UK-based reference facility. Section 6 of the Technical Process Description specifies that the reference facility of the UK-based Ardley ERF provides a “reasonable basis for comparing both the operational and environmental emissions performance against that expected to be achieved by the Parkes ERF” (Appendix G, p. 75). The document reviews Ardley ERF emissions data from 2023-2024, and found that emissions exceeding regulations were “infrequent and generally associated with isolated operational events rather than persistent underperformance of the combustion or flue gas treatment systems” (p. 77). Later, the report stated that these exceedances “do not indicate a recurring systemic failure”, and that the “main contributors were discrete events: variable waste composition, isolated non-standard waste streams, start-up instability and temporary lime failure” (pp. 78). Although the report states that the reference facility has demonstrated “excellent compliance”, exceedances due to variable waste composition and non-standard waste streams are not acceptable. Municipal solid waste (MSW) by nature is variable, and if the facility produces air pollutants over legal limits when burning this inherently variable material, then the facility is not appropriate, and therefore not fit-for-purpose.",
+    "Furthermore, the report fails to discuss residential complaints within the Oxfordshire area. Complaints have been made of escaped incinerator bottom ash, water discharge, light pollution, and traffic (https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/), and similar facilities have produced malodourous emissions and clouds of fog. An investigation of UK waste incinerators found issues of noise, litter, increased traffic, smells, and air pollution (https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/), with smells worsening in summer. Parkes NSW is known for getting extremely hot in the summer months, regularly seeing temperatures over 30 °C with peaks of 45 °C. As the proposal did not consider civilian experience in its “proof of performance”, the requirement is not met.",
     "3. SEARs requirement: Air quality and odour – a description of all potential air emissions and odours and their sources, including construction, operational and transport sources and dust generation",
-    "The EIS names Sydney landfills at Kemps Creek and Lucas Heights as possible destinations for the plant’s hazardous filter residue (main EIS, section 18.5.6). The preferred route to Kemps Creek and Lucas Heights passes through the Blue Mountains, which is a tourist destination and World Heritage site, and saw 2.6 million visitors and $1.2 billion in revenue in the 2025-6 financial year. Transporting waste ~370 km through these high tourism areas would produce large amounts of diesel emissions, which has not been considered in the main EIS, or in the Air Quality Impact Assessment (Appendix Q). Thus, the requirement has not been met. Additionally, the proposed route uses the highways A32 and B59 passing through the centres of Katoomba, Leura, Lithgow, and Megalong Valley. These roads are not major motorways and are the only routes through the mountains, and so transporting the hazardous waste would clog these already busy roads.",
+    "The EIS names Sydney landfills at Kemps Creek and Lucas Heights as possible destinations for the plant’s hazardous filter residue (main EIS, section 18.5.6). The preferred route to Kemps Creek and Lucas Heights passes through the Blue Mountains, which is a tourist destination and World Heritage site, and saw 2.6 million visitors and $1.2 billion in revenue in the 2025-6 financial year. Transporting waste ~370 km through these high tourism areas would produce large amounts of diesel emissions alongside significant odour impacts during thoroughfare, which has not been considered in the main EIS, nor in the Air Quality Impact Assessment (Appendix Q). Thus, the requirement has not been met. Additionally, the proposed route uses the highways A32 and B59 passing through the centres of Katoomba, Leura, Lithgow, and Megalong Valley. These roads are not major motorways and are the only routes through the mountains, and so transporting the odorous and potentially hazardous waste would clog these already busy roads.",
     "4. SEARs requirement: Agricultural risk – an evaluation of contamination risks, including cumulative risks, to agricultural land and enterprises, including soils, crops, pasture, water resources, livestock health and agricultural productivity and yield",
-    "The Agricultural Risk Assessment states that no baseline data is available on Goobang Creek, which is the closest waterway to the proposed site location (Appendix S, p. 41). To determine a potential worst-case concentrations, assumptions including “the closest water body comprises a section of the creek that is not flowing” and “chemicals may deposit and mix within this water body over a full year, after which time it is assumed that rainfall will result in the flushing of the water body (assumed to occur all in a day)” were made. The report states that concentrations predicted in Goobang Creek are “well below available guidelines” (p. 43), that impacts to agricultural water quality are “considered to be negligible” and there is “unlikely” to be a “measurable change” (p. 44) and conclude by saying “there are no risk issues of concern from emissions to air from the ERF in relation to the protection of aquatic environments” (p. 62). However, as no samples from the creek were actually taken, measuring a change is impossible, and the conclusions the report has made are baseless and harmful. Since the risks to agriculture (and by association human health) were not actually evaluated, the site cannot be approved.",
-    "The following are additional reasons why this project cannot go ahead:",
+    "The Agricultural Risk Assessment states that no baseline data is available on Goobang Creek, which is the closest waterway to the proposed site location (Appendix S, p. 41). To determine potential worst-case concentrations, assumptions including “the closest water body comprises a section of the creek that is not flowing” and “chemicals may deposit to and mix within this water body over a full year, after which time it is assumed that rainfall will result in the flushing of the water body (assumed to occur all in a day)” were made. However, there is no hydrology data referenced in the assessment to support this assumption of annual flushing in the region, and no further consideration as to the downstream effects on waterway accumulation of concentrations of chemical deposits of this assumed flushing. Furthermore, the report states that concentrations predicted in Goobang Creek are “well below available guidelines” (p. 43), that impacts to agricultural water quality are “considered to be negligible” and there is “unlikely” to be a “measurable change” (p. 44) and concludes by saying “there are no risk issues of concern from emissions to air from the ERF in relation to the protection of aquatic environments” (p. 62). However, as no samples from the creek were actually taken, measuring a change is impossible, and the conclusions the report has made are baseless and harmful. Since the risks to agriculture (and by association human health) were not actually evaluated, the site cannot be approved.",
+    "The following are reasons outside the stipulations of the SEARs as to why this project cannot go ahead:",
     "1. The Parkes Shire Council voted unanimously to oppose the project. “For the removal of any doubt, this means that Parkes Council, in totality, is against the EFW project, we are opposed to it, we will not be supporting it,” says Mayor Neil Westcott (https://www.parkes.nsw.gov.au/Council/News-Media-and-Feedback/Community-News/Council-Unanimously-Opposes-EfW-Proposal). The minutes of this meeting can be found on https://parkes.infocouncil.biz.",
-    "2. The cost will fall on the people of Parkes. In the worst case, the plant would draw 160,000 kL/year of drinking water from the town’s supply (Parkes ERF EIS Main Document, section 3.4.14, p. 115). This is an area prone to drought, and the current El Niño forecast will cause drier seasons for Australia. The plant would be taking away millions of litres of potable water the residents and farmers.",
-    "3. Farmland, waterways, food, and farmers are not protected. The Human Health Risk Assessment (Appendix R, p. 23) states that it is “not meaningful to measure chemicals in the environment” before or after the plant starts incinerating garbage. Without baseline testing and independent monitoring, it is impossible to determine whether food, soil, and waterways near the plant has been contaminated. The EIS report also states that “impacts to agricultural soil quality are expected to be negligible”, which is based on the circular reasoning covered earlier in this letter.",
-    "Regarding farmers, the Planning SEARs includes an assessment of “impacts across the full agricultural supply chain”, but the Agricultural Risk Assessment (Appendix S) does not mention GrainCorp or grain receival. Grain delivered to GrainCorp is accepted based on the grower’s declaration, with no testing for contaminants required at delivery (GrainCorp Grower Warehousing Agreement, clause 9 and Part C). To accurately say their grain is contaminant-free, each farmer would need to test their own product, putting huge costs into their laps. If farmers can’t afford these costs and so negate the testing, they would be liable for the harmful grain, despite the Parkes ERF being at fault.",
-    "4. The scoping report and appendices greatly exaggerate the environmental impact of landfills and heavily rely on this sophistry as a reason to open the facility. One of the alternatives to the incinerator mentioned in the Parkes ERF Scoping Report is “Do nothing” (section 2.6.1, p. 22), which states that new landfills would be opened to accommodate additional waste. The document says this will cause a) leachate risks, b) lower order waste management, and c) greenhouse gas emissions through the “anaerobic breakdown of putrescible waste”, which is a “contributing factor to climate change”. Although leachate can pose a serious environmental threat, the NSW Environmental Protection Authority (EPA) has rigorous guidelines to prevent the environmental contamination, and requires monitoring of wastewater, surface water, and groundwater (Environmental Guidelines: Solid waste landfills, Second edition 2016). Organics contributing to toxic leachate are typically separated from other waste materials, including at the Parkes Waste Facility, and by the proposed incinerator opening date of 2032, all LGAs in Sydney will be legally required to use Food Organics and Garden Organics (FOGO) bins, thus removing them from the discussion of leachate.",
-    "5. Regarding greenhouse gas emissions, the Scoping Report states that red bin wastes and waste from commercial and industrial sources would be burned at the facility (p. 11). As plastic material is included in these sources, the carbon embedded in the plastic would be released into the atmosphere when burning, whereas in landfills the carbon is sequestered in the ground. The Greenhouse Gas Assessment (Appendix T) states that the incinerator would avoid 613,000-420,000 t of CO₂ from methane being emitted annually from landfills, assuming a 42-60% gas capture (p. 39). However, this percentage is from 2022-3 data and doesn’t recognise that landfills across Australia are reaching up to 85% methane capture (Hunter Joint Org., Efficiency of Landfill Gas collection systems in Australia). Furthermore, as methane is emitted in landfills by the decay of biodegradable carbon (e.g. organics and paper waste) and FOGO bins will be required before the plant’s proposed functioning date, the data presented in Appendix T not an accurate assessment (sections 3.3 and 4.3).",
+    "2. The cost will fall on the people of Parkes. In the worst case, the plant would draw 160,000 kL/year of drinking water from the town’s supply (Parkes ERF EIS Main Document, section 3.4.14, p. 115). This is an area prone to drought, and the current El Niño forecast will cause drier seasons in the region. The plant would be taking away millions of litres of potable water from the residents and farmers.",
+    "3. Farmland, waterways, food, and farmers are not protected. The Human Health Risk Assessment (Appendix R, p. 23) states that it is “not meaningful to measure chemicals in the environment” before or after the plant starts incinerating garbage. Without baseline testing and independent monitoring, it is impossible to determine whether food, soil, and waterways near the plant have been contaminated. The EIS report also states that “impacts to agricultural soil quality are expected to be negligible”, which is based on the circular reasoning covered earlier in this letter.",
+    "Regarding farmers, the Planning SEARs includes an assessment of “impacts across the full agricultural supply chain”, but the Agricultural Risk Assessment (Appendix S) does not mention GrainCorp or grain receival. Grain delivered to GrainCorp is accepted based on the grower’s declaration, with no testing for contaminants required at delivery (GrainCorp Grower Warehousing Agreement, clause 9 and Part C). To accurately confirm their grain is contaminant-free, each farmer would need to test their own product, burdening them with huge costs. If farmers can’t afford these costs and so negate the testing, they would be liable for the harmful grain, despite the Parkes ERF being at fault.",
+    "4. The scoping report and appendices greatly exaggerate the environmental impact of landfills and heavily rely on this sophistry as a reason to open the facility. One of the alternatives to the incinerator mentioned in the Parkes ERF Scoping Report is “Do nothing” (section 2.6.1, p. 22), which states that new landfills would be opened to accommodate additional waste. The document says this will cause a) leachate risks, b) lower order waste management, and c) greenhouse gas emissions through the “anaerobic breakdown of putrescible waste”, which is a “contributing factor to climate change”. Although leachate can pose a serious environmental threat, the NSW Environment Protection Authority (EPA) has rigorous guidelines to prevent the environmental contamination, and requires monitoring of wastewater, surface water, and groundwater (Environmental Guidelines: Solid waste landfills, Second edition 2016). These measures constitute controls far above the proposed environmental monitoring of this facility. Organics contributing to toxic leachate are typically separated from other waste materials, including at the Parkes Waste Facility, and by the proposed incinerator opening date of 2032, all LGAs in Sydney will be legally required to use Food Organics and Garden Organics (FOGO) bins, thus removing them from the discussion of leachate.",
+    "5. Regarding greenhouse gas emissions, the Scoping Report states that red bin wastes and waste from commercial and industrial sources would be burned at the facility (p. 11). As plastic material is included in these sources, the carbon embedded in the plastic would be released into the atmosphere when burning, whereas in landfills the carbon is sequestered in the ground. The Greenhouse Gas Assessment (Appendix T) states that the incinerator would avoid 613,000-420,000 t of CO₂ from methane being emitted annually from landfills, assuming a 42-60% gas capture (p. 39). However, this percentage is from 2022-3 data and doesn’t recognise that landfills across Australia are reaching up to 85% methane capture (Hunter Joint Org., Efficiency of Landfill Gas collection systems in Australia). Furthermore, as methane is emitted in landfills by the decay of biodegradable carbon (e.g. organics and paper waste) and FOGO bins will be required before the plant’s proposed functioning date, the data presented in Appendix T is not an accurate assessment (sections 3.3 and 4.3).",
     "6. The flue gas pollution is buried and greatly understated. Under the “regulatory worst case” described in the AQIA (Appendix Q, p. 54), emissions of solid particles would be 2.3 g/s over a 1-hour averaging period, or 0.49 g/s over a 24-hour averaging period. At 0.49 g/s, this equates to 29.4 g/min, or 1,764 g/hr of solid particles being emitted from the stacks. The annual emissions of the stacks are presented separately (Table 7.6, p. 57), which total 30,748 kg of solid particles being emitted in one year.",
-    "Figure 7.1 also contributes to the understatement of the stack pollutants (Appendix Q, p. 54). The pollutants comprise 0.03% of the emitted air stream, which is “very small” according to the text. However, when discussing highly toxic pollutants such as heavy metals, per- and polyfluoroalkyl substances (PFAs), hydrochloric acid (HCl), and hydrogen fluoric acid (HF), small concentrations are harmful and will bioaccumulate on land and in the human body. HF in particular is extremely dangerous, as the gas can cause blindness, bronchitis, pulmonary oedema, and bone damage. Releasing any concentration of highly dangerous compounds into the atmosphere must be avoided, and as alternatives are available to the ERF, the emissions from incinerator stacks must be avoided.",
-    "7. The impact of dust from the incinerator bottom ash (IBA) and incinerator bottom ash aggregate (IBAA) has been dismissed. According to the Air Quality Impact Assessment (AQIA), dust from the IBA and IBAA stockpiles are “not expected to be carried significant distances” (Appendix Q, p. 11). No modelling or reference sites have been provided to support this statement, and as the proposed site is located ~6.5 km from the centre of Parkes, any distance is significant. To this, civilians near Ardley ERF have made reports of escaped IBA, however this is not mentioned in any of the supplied documents. The AQIA states that one control method of dust emissions is that discharges will be “intermittent”, however this is defined as “typically 10-12 hours per day”, which is a significant percentage of daily operating hours. Despite this, the AQIA concluded that based on the processing methods of the IBA, “an increase of [1% (PM₁₀) and 0.1% (PM₂.₅)] of the total facility emissions is unlikely to result in any measurable difference in ground level concentrations”. This requires further investigation.",
+    "Figure 7.1 also contributes to the understatement of the stack pollutants (Appendix Q, p. 54). The pollutants comprise 0.03% of the emitted air stream, which is “very small” according to the text. Using the emission rates behind Figure 7.1 (Appendix Q, Table 7.2), this 0.03% amounts to approximately 1,400 tonnes of pollutants a year from the two stacks, including around 50 tonnes of hydrogen chloride, 3 tonnes of hydrogen fluoride, over 1 tonne of heavy metals and 126 kg of mercury. However, when discussing highly toxic pollutants such as heavy metals, per- and polyfluoroalkyl substances (PFAs), hydrochloric acid (HCl), and hydrofluoric acid (HF), small concentrations are harmful and will bioaccumulate on land, in livestock, and in the human body. HF in particular is extremely dangerous, as the gas can cause blindness, bronchitis, pulmonary oedema, and bone damage. Releasing any concentration of highly dangerous compounds into the atmosphere must be avoided, and as alternatives are available to the ERF, the emissions from incinerator stacks must be avoided.",
+    "7. The impact of dust from the incinerator bottom ash (IBA) and incinerator bottom ash aggregate (IBAA) have been dismissed. According to the Air Quality Impact Assessment (AQIA), dust from the IBA and IBAA stockpiles are “not expected to be carried significant distances” (Appendix Q, p. 11). No modelling or reference sites have been provided to support this statement, and as the proposed site is located just 6.5 km from the centre of Parkes, any distance this dust will travel is significant as it will impact the community of Parkes. Residents near the Ardley ERF have made reports of escaped IBA, however this is not mentioned in any of the supplied documents. The AQIA states that one control method of dust emissions is that discharges will be “intermittent”, however this is defined as “typically 10-12 hours per day”, which is a significant percentage of daily operating hours. Despite this, the AQIA concluded that based on the processing methods of the IBA, “an increase of [1% (PM₁₀) and 0.1% (PM₂.₅) of the total facility emissions] is unlikely to result in any measurable difference to ground level concentrations”. This requires further investigation.",
     "8. The flue gas pollution controls are themselves pollutants. For example, one measure is injecting activated carbon to adsorb volatile organic compounds, dioxins, furans, and heavy metals, hence directly putting carbon into the air. Another measure is adding lime and water to remove acidic gases such as SO₂, HCl, and HF. Sulfur dioxide (SO₂) is not an acidic gas; in fact, it forms sulfurous acid when it reacts with water (SO₂ + H₂O ⇌ HSO₃⁻ + H⁺). The proposal would therefore be forming acidic clouds instead of reducing the acidic gases.",
-    "9. The need for the plant depends on recycling not improving. The ERF Waste Flow and Market Analysis (Appendix L) states that NSW is “significantly short of its 80% aggregate recycling target” (p. 26) and assumes MSW generation will not change beyond 2032. This is a harmful assumption as it assumes failure from the beginning, therefore minimising government responsibility. From the ERF market analysis, soft plastics are the largest contributor to MSW after food waste and other organics (Appendix L, p. 19) and are difficult to recycle due to their physical composition and a lack of end markets (Shittu et al. 2024, DOI 10.1080/14486563.2024.2367960). The Australian Council of Recycling has argued that national rules need to be implemented to keep recyclers in business, therefore providing a final location for the recycled products. Instead of burning the soft plastics and emitting their embedded CO₂, the Australian government should instead focus on minimising plastic production, enforcing environmentally friendly design, and implementing stricter waste-reduction targets to companies producing the plastic products (https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148).",
-    "10. The project has been split up. The Sydney waste transfer station at Chullora (SSD-133259740) has not been exhibited, and the rail terminal at Parkes would be built using a separate approval. The report therefore is not the entire scope of the project, and any emission calculations, air quality assessments, and pollution measures are not true representations."
+    "9. The need for the plant depends on recycling not improving. The ERF Waste Flow and Market Analysis (Appendix L) states that NSW is “significantly short of its 80% aggregate recycling target” (p. 26) and assumes MSW generation will not change beyond 2032. This is a harmful assumption as it expects failure in waste management processes from the beginning. From the ERF market analysis, soft plastics are the largest contributor to MSW after food waste and other organics (Appendix L, p. 19) and are difficult to recycle due to their physical composition and a lack of end markets (Shittu et al. 2024, DOI 10.1080/14486563.2024.2367960). The Australian Council of Recycling has argued that national rules need to be implemented to keep recyclers in business, therefore providing a final location for the recycled products. Thus, alternatives to the burning of soft plastics and emission of their embedded CO₂ exist, and the growing enforcement of minimising plastic production, ensuring environmentally friendly design, and implementing stricter waste-reduction targets to companies producing the plastic products will result in a reduction of the currently difficult to recycle material (https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148).",
+    "10. The project has been split up. The Sydney waste transfer station at Chullora (SSD-133259740) has not been exhibited, and the rail terminal at Parkes would be built using a separate approval. The report therefore is not the entire scope of the project, and any emission calculations, air quality assessments, and pollution measures are not true representations of the entire impact of the proposed facility."
   ];
-  var OWN_AFTER = 'I am writing as a member of the public.';
+  // Their own sentence goes at the end of the opening paragraph.
+  var OWN_IN = 'I object to the Parkes Energy Recovery Facility';
+
+  // The farmer’s letter, paragraph by paragraph, as written, with the corrections Cait approved. The words in square brackets are filled in from step 1.
+  var FARMER = [
+    "Objection to the Parkes Energy Recovery Facility (SSD-109430741)",
+    "I object to the Parkes Energy Recovery Facility (application number SSD-109430741) and ask the Independent Planning Commission (IPC) to refuse its development.",
+    "My name is [Name], and our family has farmed our land at [Location] since [Year]. It sits [distance from incinerator stack] [direction from incinerator stack] from the incinerator stack. We are currently [activities on farm] over [size of farm]. The [produce] is usually delivered at harvest to [receiving company].",
+    "Our house runs on [source of water] which is used for domestic cooking, cleaning, and drinking water. Nobody has spoken to me or asked me about my farm and the likely impact the incinerator will have on my ability to continue growing food stuffs for the people of Australia, and exports beyond.",
+    "I am a farmer, not a scientist. I have read what I can of the Environmental Impact Statement (EIS). My objection is that this plant would burn ~732,000 t of rubbish a year, with ~700,000 t of it railed in from Sydney, comprised of approximately 75% Municipal Solid Waste (MSW) and 25% Commercial and Industrial (C&I). The plant must be refused, as a) the Environmental Impact Statement (EIS) leaves out work that the Planning Secretary’s Environmental Assessment Requirements (SEARs) asked for, b) the projected emissions are based on erroneous modelling, and c) the town of Parkes does not want the incinerator. Together, this means that the Commission cannot be satisfied that the project is safe or in the public interest, and the project should not go ahead.",
+    "The SEARs not resolved are as follows (SSD Issued SEARs):",
+    "1. SEARs requirement: Modelling of ‘worst case’ (including a trip or emergency shutdown), regulatory and reference facility emission scenarios",
+    "The Air Quality Impact Assessment (AQIA) says emergency operating situations “have not been modelled as a separate operating scenario in the AQIA”, as the events would be “infrequent, short-duration and controlled through plant design, automatic interlocks, waste feed prevention, abatement system availability and Operational Management Plans” (Appendix Q, p. xvi and Section 9). Although examples of emergency scenarios are given, no modelling has been performed. Instead, the AQIA focuses on the “relevant emissions scenarios required to assess potential air quality impacts under regulated operating conditions”. Hence the SEARs requirement is not met.",
+    "Furthermore, models throughout of human health risks, agricultural risks, and air quality impacts use a “regulatory worst-case scenario”, which is a “deliberately conservative scenario that assumes that in-stack pollutant concentrations continuously reach the maximum limits permitted under the NSW EPA model emission standards” (Parkes ERF EIS, section 24.5.1, p. 569). As the model assumes the values will never exceed the NSW EPA standards, the toxin concentrations obtained are thus well within the accepted limits. This is a self-fulfilling prophecy, and therefore all the impact assessments dictated are specious, based on circular reasoning, and ultimately false. Therefore, nobody can tell me the impact that this would have on my family and farm, because it was not properly modelled. I ask that the company be required to model a realistic number of worst case events and show the fallout and health impact risks resulting from them.",
+    "2. SEARs requirement: Agricultural risk – an evaluation of contamination risks, including cumulative risks, to agricultural land and enterprises, including soils, crops, pasture, water resources, livestock health and agricultural productivity and yield",
+    "The Agricultural Risk Assessment states that no baseline data is available on Goobang Creek, which is the closest waterway to the proposed site location (Appendix S, p. 41). To determine potential worst-case concentrations, assumptions including “the closest water body comprises a section of the creek that is not flowing” and “chemicals may deposit to and mix within this water body over a full year, after which time it is assumed that rainfall will result in the flushing of the water body (assumed to occur all in a day)” were made. However, there is no hydrology data referenced in the assessment to support this assumption of annual flushing in the region, and no further consideration as to the downstream effects on waterway accumulation of concentrations of chemical deposits of this assumed flushing. Furthermore, the report states that concentrations predicted in Goobang Creek are “well below available guidelines” (p. 43), that impacts to agricultural water quality are “considered to be negligible” and there is “unlikely” to be a “measurable change” (p. 44) and concludes by saying “there are no risk issues of concern from emissions to air from the ERF in relation to the protection of aquatic environments” (p. 62). However, as no samples from the creek were actually taken, measuring a change is impossible, and the conclusions the report has made are baseless and harmful. Since the risks to agriculture (and by association human health) were not actually evaluated, the site cannot be approved.",
+    "I drink the water from [source of water] and use it for food production and cleaning my home. If a tank sample, a soil test, or a load of my [produce] ever comes back high, there will be no ‘before’ figure to compare it with. I will not be able to prove the plant caused it, and the company will not have to prove that it did not.",
+    "I ask for an independent baseline testing program before any decision covering soil, crops, rainwater tanks, dams, and creeks on farms around the site including mine, arranged and paid for by the company, repeated every year of operation, and with the results made public.",
+    "3. The detailed model grid covers an 8km square, with the site centred in its axes. Beyond that the model predicts points 1km apart (Appendix Q, Section 6.3). My farm is [distance from incinerator stack] from the incinerator stack.",
+    "I ask for modelled air levels and fallout rates at my address, for normal running and for breakdowns, and for the health study’s rainwater tank calculation to be completed for my home.",
+    "4. Farmland, waterways, food, and farmers are not protected. The Human Health Risk Assessment (Appendix R, p. 23) states that it is “not meaningful to measure chemicals in the environment” before or after the plant starts incinerating garbage. Without baseline testing and independent monitoring, it is impossible to determine whether food, soil, and waterways near the plant have been contaminated. The EIS report also states that “impacts to agricultural soil quality are expected to be negligible”, which is based on the circular reasoning covered earlier in this letter.",
+    "Regarding farmers, the Planning SEARs includes an assessment of “impacts across the full agricultural supply chain”, but the Agricultural Risk Assessment (Appendix S) does not mention GrainCorp or grain receival. Grain delivered to GrainCorp is accepted based on the grower’s declaration, with no testing for contaminants required at delivery (GrainCorp Grower Warehousing Agreement, clause 9 and Part C). To accurately confirm their grain is contaminant-free, each farmer would need to test their own product, burdening them with huge costs. If farmers can’t afford these costs and so negate the testing, they would be liable for the harmful grain, despite the Parkes ERF being at fault. So the risk sits with me, the grower, every time I sign a declaration.",
+    "I ask for an independent assessment by people qualified in agriculture marketing, written advice from GrainCorp and other exporters on how they would treat produce grown near the plant, an assessment of the [produce] against the limits of the markets it is sold into, and a compensation scheme funded by the company for any farmer whose produce is refused, downgraded, or affected by the impact of the plant.",
+    "5. SEARs requirement: Details of the proposed technology and a demonstration that it is technically fit-for-purpose, including details of commissioning and proof of performance",
+    "The model used for this fit-for-purpose assessment relies on data from the UK-based reference facility. Section 6 of the Technical Process Description specifies that the reference facility of the UK-based Ardley ERF provides a “reasonable basis for comparing both the operational and environmental emissions performance against that expected to be achieved by the Parkes ERF” (Appendix G, p. 75). The document reviews Ardley ERF emissions data from 2023-2024, and found that emissions exceeding regulations were “infrequent and generally associated with isolated operational events rather than persistent underperformance of the combustion or flue gas treatment systems” (p. 77). Later, the report stated that these exceedances “do not indicate a recurring systemic failure”, and that the “main contributors were discrete events: variable waste composition, isolated non-standard waste streams, start-up instability and temporary lime failure” (pp. 78). Although the report states that the reference facility has demonstrated “excellent compliance”, exceedances due to variable waste composition and non-standard waste streams are not acceptable. Municipal solid waste (MSW) by nature is variable, and if the facility produces air pollutants over legal limits when burning this inherently variable material, then the facility is not appropriate, and therefore not fit-for-purpose.",
+    "Furthermore, the report fails to discuss residential complaints within the Oxfordshire area. Complaints have been made of escaped incinerator bottom ash, water discharge, light pollution, and traffic (https://www.oxfordmail.co.uk/news/15798026.ardley-incinerator-waste-limit-despite-villagers-concerns/), and similar facilities have produced malodourous emissions and clouds of fog. An investigation of UK waste incinerators found issues of noise, litter, increased traffic, smells, and air pollution (https://unearthed.greenpeace.org/2020/07/31/waste-incinerators-deprivation-map-recycling/), with smells worsening in summer. Parkes NSW is known for getting extremely hot in the summer months, regularly seeing temperatures over 30 °C with peaks of 45 °C. As the proposal did not consider civilian experience in its “proof of performance”, the requirement is not met.",
+    "I ask for a full year of operating data from a real plant with furnaces of the same size and the same pollution controls that meets the NSW daily limits, and for the 60m stack height to be justified.",
+    "6. SEARs requirement: Air quality and odour – a description of all potential air emissions and odours and their sources, including construction, operational and transport sources and dust generation",
+    "The EIS names Sydney landfills at Kemps Creek and Lucas Heights as possible destinations for the plant’s hazardous filter residue (main EIS, section 18.5.6). The preferred route to Kemps Creek and Lucas Heights passes through the Blue Mountains, which is a tourist destination and World Heritage site, and saw 2.6 million visitors and $1.2 billion in revenue in the 2025-6 financial year. Transporting waste ~370 km through these high tourism areas would produce large amounts of diesel emissions alongside significant odour impacts during thoroughfare, which has not been considered in the main EIS, nor in the Air Quality Impact Assessment (Appendix Q). Thus, the requirement has not been met. Additionally, the proposed route uses the highways A32 and B59 passing through the centres of Katoomba, Leura, Lithgow, and Megalong Valley. These roads are not major motorways and are the only routes through the mountains, and so transporting the odorous and potentially hazardous waste would clog these already busy roads.",
+    "Furthermore, the project has been split up. The Sydney waste transfer station at Chullora (SSD-133259740) has not been exhibited, and the rail terminal at Parkes would be built using a separate approval. The report therefore is not the entire scope of the project, and any emission calculations, air quality assessments, and pollution measures are not true representations of the entire impact of the proposed facility.",
+    "I ask that no decision be made until the rail terminal, and the transfer station have been assessed and exhibited, and that the company explicitly state how much waste would come by road if rail is not available as means of waste transport.",
+    "7. The flue gas pollution is buried and greatly understated. Under the “regulatory worst case” described in the AQIA (Appendix Q, p. 54), emissions of solid particles would be 2.3 g/s over a 1-hour averaging period, or 0.49 g/s over a 24-hour averaging period. At 0.49 g/s, this equates to 29.4 g/min, or 1,764 g/hr of solid particles being emitted from the stacks. The annual emissions of the stacks are presented separately (Table 7.6, p. 57), which total 30,748 kg of solid particles being emitted in one year.",
+    "Figure 7.1 also contributes to the understatement of the stack pollutants (Appendix Q, p. 54). The pollutants comprise 0.03% of the emitted air stream, which is “very small” according to the text. Using the emission rates behind Figure 7.1 (Appendix Q, Table 7.2), this 0.03% amounts to approximately 1,400 tonnes of pollutants a year from the two stacks, including around 50 tonnes of hydrogen chloride, 3 tonnes of hydrogen fluoride, over 1 tonne of heavy metals and 126 kg of mercury. When discussing highly toxic pollutants such as heavy metals, per- and polyfluoroalkyl substances (PFAs), hydrochloric acid (HCl), and hydrofluoric acid (HF), even these “very small” concentrations are harmful and will bioaccumulate on land, in livestock, and in the human body. HF in particular is extremely dangerous, as the gas can cause blindness, bronchitis, pulmonary oedema, and bone damage. Releasing any concentration of highly dangerous compounds into the atmosphere must be avoided, and as alternatives are available to the ERF, the emissions from incinerator stacks must be avoided.",
+    "The impact of dust from the incinerator bottom ash (IBA) and incinerator bottom ash aggregate (IBAA) have been dismissed. According to the Air Quality Impact Assessment (AQIA), dust from the IBA and IBAA stockpiles are “not expected to be carried significant distances” (Appendix Q, p. 11). No modelling or reference sites have been provided to support this statement, and as the proposed site is located just 6.5 km from the centre of Parkes, any distance this dust will travel is significant as it will impact the community of Parkes. Residents near the Ardley ERF have made reports of escaped IBA, however this is not mentioned in any of the supplied documents. The AQIA states that one control method of dust emissions is that discharges will be “intermittent”, however this is defined as “typically 10-12 hours per day”, which is a significant percentage of daily operating hours. Despite this, the AQIA concluded that based on the processing methods of the IBA, “an increase of [1% (PM₁₀) and 0.1% (PM₂.₅) of the total facility emissions] is unlikely to result in any measurable difference to ground level concentrations”. This requires further investigation.",
+    "The flue gas pollution controls are themselves pollutants. For example, one measure is injecting activated carbon to adsorb volatile organic compounds, dioxins, furans, and heavy metals, hence directly putting carbon into the air. Another measure is adding lime and water to remove acidic gases such as SO₂, HCl, and HF. Sulfur dioxide (SO₂) is not an acidic gas; in fact, it forms sulfurous acid when it reacts with water (SO₂ + H₂O ⇌ HSO₃⁻ + H⁺). The proposal would therefore be forming acidic clouds instead of reducing the acidic gases.",
+    "I therefore ask for continuous long-term sampling of toxins as a condition, with results published, and for air quality monitoring stations both on site and beyond the site boundary, as the Western NSW Local Health District requested (letter of 3 February 2026). I also ask for fallout monitoring on surrounding properties.",
+    "8. As further testament as the reasons for which this plant should be refused:",
+    "The Parkes Shire Council voted unanimously to oppose the project. “For the removal of any doubt, this means that Parkes Council, in totality, is against the EFW project, we are opposed to it, we will not be supporting it,” says Mayor Neil Westcott (https://www.parkes.nsw.gov.au/Council/News-Media-and-Feedback/Community-News/Council-Unanimously-Opposes-EfW-Proposal). The minutes of this meeting can be found on https://parkes.infocouncil.biz.",
+    "The cost will fall on the people of Parkes. In the worst case, the plant would draw 160,000 kL/year of drinking water from the town’s supply (Parkes ERF EIS Main Document, section 3.4.14, p. 115). This is an area prone to drought, and the current El Niño forecast will cause drier seasons in the region. The plant would be taking away millions of litres of potable water from the residents and farmers.",
+    "The scoping report and appendices greatly exaggerate the environmental impact of landfills and heavily rely on this sophistry as a reason to open the facility. One of the alternatives to the incinerator mentioned in the Parkes ERF Scoping Report is “Do nothing” (section 2.6.1, p. 22), which states that new landfills would be opened to accommodate additional waste. The document says this will cause a) leachate risks, b) lower order waste management, and c) greenhouse gas emissions through the “anaerobic breakdown of putrescible waste”, which is a “contributing factor to climate change”. Although leachate can pose a serious environmental threat, the NSW Environment Protection Authority (EPA) has rigorous guidelines to prevent the environmental contamination, and requires monitoring of wastewater, surface water, and groundwater (Environmental Guidelines: Solid waste landfills, Second edition 2016). These measures constitute controls far above the proposed environmental monitoring of this facility. Organics contributing to toxic leachate are typically separated from other waste materials, including at the Parkes Waste Facility, and by the proposed incinerator opening date of 2032, all LGAs in Sydney will be legally required to use Food Organics and Garden Organics (FOGO) bins, thus removing them from the discussion of leachate.",
+    "Regarding greenhouse gas emissions, the Scoping Report states that red bin wastes and waste from commercial and industrial sources would be burned at the facility (p. 11). As plastic material is included in these sources, the carbon embedded in the plastic would be released into the atmosphere when burning, whereas in landfills the carbon is sequestered in the ground. The Greenhouse Gas Assessment (Appendix T) states that the incinerator would avoid 613,000-420,000 t of CO₂ from methane being emitted annually from landfills, assuming a 42-60% gas capture (p. 39). However, this percentage is from 2022-3 data and doesn’t recognise that landfills across Australia are reaching up to 85% methane capture (Hunter Joint Org., Efficiency of Landfill Gas collection systems in Australia). Furthermore, as methane is emitted in landfills by the decay of biodegradable carbon (e.g. organics and paper waste) and FOGO bins will be required before the plant’s proposed functioning date, the data presented in Appendix T is not an accurate assessment (sections 3.3 and 4.3).",
+    "The need for the plant depends on recycling not improving. The ERF Waste Flow and Market Analysis (Appendix L) states that NSW is “significantly short of its 80% aggregate recycling target” (p. 26) and assumes MSW generation will not change beyond 2032. This is a harmful assumption as it expects failure in waste management processes from the beginning. From the ERF market analysis, soft plastics are the largest contributor to MSW after food waste and other organics (Appendix L, p. 19) and are difficult to recycle due to their physical composition and a lack of end markets (Shittu et al. 2024, DOI 10.1080/14486563.2024.2367960). The Australian Council of Recycling has argued that national rules need to be implemented to keep recyclers in business, therefore providing a final location for the recycled products. Thus, alternatives to the burning of soft plastics and emission of their embedded CO₂ exist, and the growing enforcement of minimising plastic production, ensuring environmentally friendly design, and implementing stricter waste-reduction targets to companies producing the plastic products will result in a reduction of the currently difficult to recycle material (https://theconversation.com/soft-plastic-recycling-in-australia-is-struggling-how-do-we-fix-it-297148).",
+    "What I ask the Commission to do",
+    "I ask the Independent Planning Commission to refuse this application. If it is not refused, I ask that no decision be made until the following has been done and placed on public exhibition again:",
+    "1. Model a realistic number of worst-case events, including breakdowns, start-ups and shutdowns, and show the fallout and health risks resulting from them.",
+    "2. Carry out an independent baseline testing program before any decision, covering soil, crops, rainwater tanks, dams and creeks on farms around the site, including mine. The company should arrange and pay for it, repeat it every year of operation, and make the results public.",
+    "3. Provide the modelled air levels and fallout rates at my address, for normal running and for breakdowns, and complete the health study's rainwater tank calculation for my home.",
+    "4. Commission an independent assessment by people qualified in agricultural marketing. Obtain written advice from GrainCorp and other exporters on how they would treat produce grown near the plant, and assess the [produce] against the limits of the markets it is sold into.",
+    "5. Set up a compensation scheme, funded by the company, for any farmer whose produce is refused, downgraded or otherwise affected by the plant.",
+    "6. Provide a full year of operating data from a real plant with furnaces of the same size and the same pollution controls that meets the NSW daily limits, and justify the 60 m stack height.",
+    "7. Assess and exhibit the Parkes rail terminal and the Chullora transfer station before any decision on this plant, and state how much waste would come by road if rail is not available.",
+    "8. If consent is ever granted, make it a condition that:\n- toxins are sampled continuously over the long term, with the results published;\n- air quality monitoring stations are set up both on site and beyond the site boundary, as the Western NSW Local Health District requested;\n- fallout is monitored on surrounding properties.",
+    "[Name]\n[Location]\n[Date]"
+  ];
+  var FARMER_OWN_AFTER = 'Our house runs on [source of water]';
 
   function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+
+  function km(s) {
+    s = s.replace(/\s*(kilomet(re|er)s?|kms?)\.?$/i, '');
+    return s ? s + ' km' : '';
+  }
+  function area(s) {
+    return /(acre|hectare|\bha\b|\bac\b)/i.test(s) ? s : s + ' ' + sizeUnit.value;
+  }
+
+  var FIELDS = [
+    { key: 'Name', id: 'f-name', label: 'your name' },
+    { key: 'Location', id: 'f-location', label: 'your farm’s locality' },
+    { key: 'Year', id: 'f-year', label: 'the year your family started farming it' },
+    { key: 'distance from incinerator stack', id: 'f-distance', label: 'where your farm is on the map', format: km },
+    { key: 'direction from incinerator stack', id: 'f-direction', label: 'where your farm is on the map' },
+    { key: 'activities on farm', id: 'f-activities', label: 'what you are farming now' },
+    { key: 'size of farm', id: 'f-size', label: 'the size of the farm', format: area },
+    { key: 'produce', id: 'f-produce', label: 'your main produce' },
+    { key: 'receiving company', id: 'f-receiver', label: 'who takes it at harvest' },
+    { key: 'source of water', id: 'f-water', label: 'where your house water comes from' }
+  ];
+  FIELDS.forEach(function (f) { f.el = document.getElementById(f.id); });
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function today() {
+    var d = new Date();
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function values() {
+    var v = { 'Date': today() };
+    FIELDS.forEach(function (f) {
+      var s = clean(f.el.value);
+      v[f.key] = s && f.format ? f.format(s) : s;
+    });
+    return v;
+  }
+
+  function fill(text, v) {
+    return text.replace(/\[([^\[\]]+)\]/g, function (m, key) {
+      return Object.prototype.hasOwnProperty.call(v, key) && v[key] ? v[key] : m;
+    });
+  }
+
+  function isFarmer() { return whoFarmer.checked; }
+
+  function donationLine() {
+    if (donNo.checked) {
+      return 'Political donations: I have not made any reportable political donation (of $1,000 or more) in the last two years.';
+    }
+    if (donYes.checked) {
+      return 'Political donations: I have made a reportable political donation (of $1,000 or more) in the last two years. I have disclosed the details in the political donations section of this submission.';
+    }
+    return 'Political donations: [ANSWER THE DONATIONS QUESTION IN STEP 1]';
+  }
 
   function build() {
     var own = clean(ownEl.value);
     if (own && !/[.!?]$/.test(own)) { own += '.'; }
-
-    var donation = 'Political donations: [ANSWER THE DONATIONS QUESTION IN STEP 1]';
-    if (donNo.checked) {
-      donation = 'Political donations: I have not made any reportable political donation (of $1,000 or more) in the last two years.';
-    } else if (donYes.checked) {
-      donation = 'Political donations: I have made a reportable political donation (of $1,000 or more) in the last two years. I have disclosed the details in the political donations section of this submission.';
+    var parts;
+    if (isFarmer()) {
+      var v = values();
+      parts = FARMER.map(function (p) {
+        var t = fill(p, v);
+        return (own && p.indexOf(FARMER_OWN_AFTER) === 0) ? t + ' ' + own : t;
+      });
+      // The declaration goes before the name, place and date at the end.
+      parts.splice(parts.length - 1, 0, donationLine());
+    } else {
+      parts = LETTER.map(function (p) {
+        return (own && p.indexOf(OWN_IN) === 0) ? p + ' ' + own : p;
+      });
+      parts.push(donationLine());
     }
-
-    var parts = LETTER.map(function (p) {
-      if (own && p.indexOf(OWN_AFTER) === 0) {
-        return OWN_AFTER + ' ' + own + p.slice(OWN_AFTER.length);
-      }
-      return p;
-    });
-    parts.push(donation);
     letterEl.value = parts.join('\n\n');
   }
 
   function say(msg) { statusEl.textContent = msg; }
+
+  function listOf(items) {
+    return items.length === 1 ? items[0] : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+  }
+
+  function checkFarm() {
+    var gaps = FIELDS.filter(function (f) { return !clean(f.el.value); });
+    FIELDS.forEach(function (f) {
+      if (gaps.indexOf(f) === -1) { f.el.removeAttribute('aria-invalid'); } else { f.el.setAttribute('aria-invalid', 'true'); }
+    });
+    if (!gaps.length) { return true; }
+    var labels = [];
+    gaps.forEach(function (f) { if (labels.indexOf(f.label) === -1) { labels.push(f.label); } });
+    say(labels.length > 3
+      ? 'Fill in your farm details in step 1 first.'
+      : 'Fill in ' + listOf(labels) + ' in step 1 first.');
+    gaps[0].el.focus();
+    return false;
+  }
 
   function fallbackCopy() {
     try {
@@ -435,6 +824,7 @@ footer p { margin: 0; }
 
   copyBtn.addEventListener('click', function () {
     build();
+    if (isFarmer() && !checkFarm()) { return; }
     if (!donNo.checked && !donYes.checked) {
       say('Answer the political donations question in step 1 first.');
       donNo.focus();
@@ -451,8 +841,158 @@ footer p { margin: 0; }
     }
   });
 
+  function setMode() {
+    var farmer = isFarmer();
+    farmBox.hidden = !farmer;
+    if (farmer) { startMap(); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-for]'), function (el) {
+      el.hidden = el.getAttribute('data-for') !== (farmer ? 'farmer' : 'resident');
+    });
+    ownHelp.textContent = farmer ? 'It goes in after your farm details.' : 'It goes into the letter’s opening paragraph.';
+    say('');
+    build();
+  }
+
   ownEl.addEventListener('input', build);
   [donNo, donYes].forEach(function (el) { el.addEventListener('change', function () { build(); say(''); }); });
+  [whoFarmer, whoResident].forEach(function (el) { el.addEventListener('change', setMode); });
+  FIELDS.forEach(function (f) {
+    f.el.addEventListener('input', function () {
+      if (clean(f.el.value)) { f.el.removeAttribute('aria-invalid'); }
+      build();
+    });
+    f.el.addEventListener('change', build);
+  });
+  sizeUnit.addEventListener('change', build);
+
+  // Where the farm is: distance and direction from the stacks (Appendix Q, Table 7.1, MGA94 zone 55; the two stacks are 5 m apart).
+  var STACK = { lat: -33.13877, lon: 148.09268 };
+  var DIRS = ['north', 'north-north-east', 'north-east', 'east-north-east', 'east', 'east-south-east',
+    'south-east', 'south-south-east', 'south', 'south-south-west', 'south-west', 'west-south-west',
+    'west', 'west-north-west', 'north-west', 'north-north-west'];
+  var LEAFLET_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+  var NSW_TILES = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/';
+  var GMAPS = 'https://www.google.com/maps/search/?api=1&query=-33.13877%2C148.09268';
+  var mapEl = document.getElementById('farm-map');
+  var locateBox = document.getElementById('locate-box');
+  var locateBtn = document.getElementById('locate');
+  var locateMsg = document.getElementById('locate-msg');
+  var distEl = document.getElementById('f-distance');
+  var dirEl = document.getElementById('f-direction');
+  var map = null, farmDot = null, farmLine = null, farmAt = null, mapState = 'idle';
+
+  function rad(d) { return d * Math.PI / 180; }
+  function fromStack(lat, lon) {
+    var p1 = rad(STACK.lat), p2 = rad(lat), dl = rad(lon - STACK.lon);
+    var h = Math.pow(Math.sin((p2 - p1) / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(dl / 2), 2);
+    var dist = 2 * 6371.0088 * Math.asin(Math.sqrt(h));
+    var brg = Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl));
+    brg = (brg * 180 / Math.PI + 360) % 360;
+    return { km: dist, dir: DIRS[Math.round(brg / 22.5) % 16] };
+  }
+
+  function mapNote(text) {
+    if (mapEl.querySelector('.map-fallback')) { return; }
+    var box = document.createElement('div');
+    var p = document.createElement('p');
+    var a = document.createElement('a');
+    box.className = 'map-fallback';
+    p.textContent = text + ' ';
+    a.href = GMAPS;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'See the stack site on Google Maps.';
+    p.appendChild(a);
+    box.appendChild(p);
+    mapEl.appendChild(box);
+  }
+
+  function drawFarm() {
+    if (!map || !farmAt) { return; }
+    var from = [STACK.lat, STACK.lon];
+    if (farmDot) {
+      farmDot.setLatLng(farmAt);
+      farmLine.setLatLngs([from, farmAt]);
+      return;
+    }
+    farmLine = L.polyline([from, farmAt], { color: '#16140F', weight: 2, dashArray: '6 6', interactive: false }).addTo(map);
+    farmDot = L.circleMarker(farmAt, { radius: 8, color: '#FFFFFF', weight: 3, fillColor: '#0A6587', fillOpacity: 1, interactive: false })
+      .bindTooltip('Your farm', { permanent: true, direction: 'top', offset: [0, -8] }).addTo(map);
+  }
+
+  function initMap() {
+    if (!window.L) { mapFailed(); return; }
+    mapState = 'ready';
+    var credit = 'Map © Spatial Services NSW';
+    var streets = L.tileLayer(NSW_TILES + 'NSW_Base_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: credit });
+    var photo = L.tileLayer(NSW_TILES + 'NSW_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: credit });
+    var loaded = false;
+    map = L.map(mapEl, { center: [STACK.lat, STACK.lon], zoom: 11, layers: [streets], scrollWheelZoom: false });
+    map.attributionControl.setPrefix(false);
+    L.control.layers({ 'Map': streets, 'Satellite': photo }, null, { collapsed: false }).addTo(map);
+    L.circleMarker([STACK.lat, STACK.lon], { radius: 8, color: '#16140F', weight: 2, fillColor: '#FABD39', fillOpacity: 1, interactive: false })
+      .bindTooltip('Incinerator stack', { permanent: true, direction: 'top', offset: [0, -8] }).addTo(map);
+    map.on('click', function (e) { setFarm(e.latlng.lat, e.latlng.lng, 'map'); });
+    [streets, photo].forEach(function (layer) { layer.on('tileload', function () { loaded = true; }); });
+    setTimeout(function () {
+      if (!loaded) { mapNote('The map pictures could not load here. Use your location, or fill in the distance and direction below.'); }
+    }, 8000);
+    drawFarm();
+  }
+
+  function mapFailed() {
+    mapState = 'failed';
+    mapNote('The map could not load. Use your location, or fill in the distance and direction below.');
+  }
+
+  function startMap() {
+    if (mapState === 'ready') { map.invalidateSize(); return; }
+    if (mapState !== 'idle') { return; }
+    mapState = 'loading';
+    if (window.L) { initMap(); return; }
+    var s = document.createElement('script');
+    s.src = LEAFLET_JS;
+    s.onload = initMap;
+    s.onerror = mapFailed;
+    document.head.appendChild(s);
+  }
+
+  function setFarm(lat, lon, source, accuracy) {
+    var r = fromStack(lat, lon);
+    if (r.km > 50) {
+      locateMsg.textContent = source === 'gps'
+        ? 'You seem to be ' + Math.round(r.km) + ' km from the stack, so you are probably not at the farm. Tap your house on the map instead.'
+        : 'That spot is ' + Math.round(r.km) + ' km from the stack. Tap your house on the map.';
+      return;
+    }
+    var d = String(Math.round(r.km * 10) / 10);
+    distEl.value = d;
+    dirEl.value = r.dir;
+    distEl.removeAttribute('aria-invalid');
+    dirEl.removeAttribute('aria-invalid');
+    farmAt = [lat, lon];
+    drawFarm();
+    if (map && source === 'gps') { map.fitBounds(L.latLngBounds([[STACK.lat, STACK.lon], farmAt]).pad(0.3)); }
+    build();
+    var note = source !== 'gps' ? ' Tap again to move the pin.'
+      : accuracy > 500 ? ' Your device could only place you within about ' + (Math.round(accuracy / 100) / 10) + ' km, so check the pin.'
+      : ' If you are not at the farm right now, tap your house on the map instead.';
+    locateMsg.textContent = 'Your farm is ' + d + ' km ' + r.dir + ' of the stack.' + note;
+  }
+
+  var blocked = document.featurePolicy && document.featurePolicy.allowsFeature && !document.featurePolicy.allowsFeature('geolocation');
+  if (!navigator.geolocation || window.isSecureContext === false || blocked) { locateBox.hidden = true; }
+
+  locateBtn.addEventListener('click', function () {
+    locateMsg.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      setFarm(pos.coords.latitude, pos.coords.longitude, 'gps', pos.coords.accuracy);
+    }, function (err) {
+      locateMsg.textContent = err && err.code === 1
+        ? 'Location is turned off for this page. Tap your house on the map instead.'
+        : 'Could not find your location. Tap your house on the map instead.';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
 
   // Deadline: end of 17 December 2026, Sydney time (UTC+11 in December).
   var end = new Date('2026-12-17T23:59:59+11:00').getTime();
@@ -467,7 +1007,9 @@ footer p { margin: 0; }
     deadlineEl.textContent = 'Objections close on Thursday 17 December 2026. ' + days + ' days left.';
   }
 
-  build();
+  // A link ending in #farmer opens with the farmer’s letter selected.
+  if (/farmer/i.test(location.hash + location.search)) { whoFarmer.checked = true; }
+  setMode();
 })();
 </script>
 </body>
